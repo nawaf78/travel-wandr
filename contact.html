@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – WANDR Travel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,500;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style id="dynamic-color-styles">
+    @layer base {
+      :root {
+        --palette-primary:#1A0F00; --palette-secondary:#E8873A; --palette-accent:#F5C07A;
+        --palette-steel:#8A7560; --background-default:#FBF8F3; --background-paper:#FFFFFF;
+        --text-secondary:#8A7560; --text-tertiary:#FFFFFF; --borders-main:#EDE5D8;
+      }
+      :dir(ltr){font-family:"Plus Jakarta Sans",system-ui,sans-serif;}
+    }
+    .bg-cp_palette_primary{background-color:var(--palette-primary)!important;} .bg-cp_palette_secondary{background-color:var(--palette-secondary)!important;} .bg-cp_palette_accent{background-color:var(--palette-accent)!important;} .bg-cp_palette_steel{background-color:var(--palette-steel)!important;} .bg-cp_background_default{background-color:var(--background-default)!important;} .bg-cp_background_paper{background-color:var(--background-paper)!important;}
+    .text-cp_palette_primary{color:var(--palette-primary)!important;} .text-cp_palette_secondary{color:var(--palette-secondary)!important;} .text-cp_palette_accent{color:var(--palette-accent)!important;} .text-cp_palette_steel{color:var(--palette-steel)!important;} .text-cp_text_secondary{color:var(--text-secondary)!important;} .text-cp_text_tertiary{color:var(--text-tertiary)!important;}
+    .border-cp_borders_main{border-color:var(--borders-main)!important;} .border-cp_palette_primary{border-color:var(--palette-primary)!important;} .border-cp_palette_secondary{border-color:var(--palette-secondary)!important;} .border-cp_palette_accent{border-color:var(--palette-accent)!important;}
+    .hover\:bg-cp_palette_primary:hover{background-color:var(--palette-primary)!important;} .hover\:bg-cp_palette_secondary:hover{background-color:var(--palette-secondary)!important;} .hover\:bg-cp_background_default:hover{background-color:var(--background-default)!important;} .hover\:bg-cp_background_paper:hover{background-color:var(--background-paper)!important;}
+    .hover\:text-cp_palette_primary:hover{color:var(--palette-primary)!important;} .hover\:text-cp_palette_secondary:hover{color:var(--palette-secondary)!important;} .hover\:text-cp_text_tertiary:hover{color:var(--text-tertiary)!important;}
+    .hover\:border-cp_palette_primary:hover{border-color:var(--palette-primary)!important;} .hover\:border-cp_palette_secondary:hover{border-color:var(--palette-secondary)!important;}
+    .focus\:border-cp_palette_secondary:focus{border-color:var(--palette-secondary)!important;}
+    .font-display{font-family:'Playfair Display',Georgia,serif;}
+  </style>
+</head>
+<body>
+
+  <header class="fixed w-full z-50 bg-cp_background_paper border-b border-cp_borders_main">
+    <div class="max-w-7xl mx-auto px-8 py-4 grid grid-cols-3 items-center">
+      <nav class="hidden md:flex items-center gap-8 text-sm font-500">
+        <a href="index.html"        class="text-cp_text_secondary hover:text-cp_palette_secondary transition-colors duration-300">Home</a>
+        <a href="destinations.html" class="text-cp_text_secondary hover:text-cp_palette_secondary transition-colors duration-300">Destinations</a>
+      </nav>
+      <div class="flex justify-center">
+        <a href="index.html" class="flex items-center gap-2">
+          <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+          <span class="font-display text-xl font-700 text-cp_palette_primary tracking-wide">WANDR</span>
+        </a>
+      </div>
+      <div class="hidden md:flex items-center justify-end gap-8 text-sm font-500">
+        <a href="about.html"   class="text-cp_text_secondary hover:text-cp_palette_secondary transition-colors duration-300">About</a>
+        <a href="contact.html" class="text-cp_palette_primary font-600">Contact</a>
+      </div>
+      <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 focus:outline-none justify-self-end">
+        <span id="bar1" class="block w-6 h-0.5 bg-cp_palette_primary rounded transition-all duration-300"></span>
+        <span id="bar2" class="block w-6 h-0.5 bg-cp_palette_primary rounded transition-all duration-300"></span>
+        <span id="bar3" class="block w-6 h-0.5 bg-cp_palette_primary rounded transition-all duration-300"></span>
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden flex-col items-center gap-7 py-10 text-sm font-500 bg-cp_background_paper border-t border-cp_borders_main">
+      <a href="index.html"        class="text-cp_text_secondary">Home</a>
+      <a href="destinations.html" class="text-cp_text_secondary">Destinations</a>
+      <a href="about.html"        class="text-cp_text_secondary">About</a>
+      <a href="contact.html"      class="text-cp_palette_primary font-600">Contact</a>
+    </div>
+  </header>
+
+  <section class="page-hero bg-cp_palette_primary">
+    <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1800&auto=format&fit=crop" alt="Plan your trip" class="hero-page-img" />
+    <div class="hero-page-overlay"></div>
+    <div class="hero-page-content max-w-7xl mx-auto px-8">
+      <nav class="flex items-center gap-3 text-xs text-white/40 uppercase tracking-widest mb-8 font-500">
+        <a href="index.html" class="hover:text-cp_palette_accent transition-colors duration-300">Home</a>
+        <span>/</span>
+        <span class="text-cp_palette_secondary">Contact</span>
+      </nav>
+      <span class="inline-block text-xs font-600 text-cp_palette_secondary bg-cp_palette_secondary/20 rounded-full px-4 py-1.5 mb-5 tracking-wide uppercase">Plan Your Journey</span>
+      <h1 class="font-display text-6xl md:text-7xl font-700 text-cp_text_tertiary leading-tight mb-5">
+        Let's talk about your<br /><em class="italic font-400 text-cp_palette_secondary">next adventure</em>.
+      </h1>
+      <p class="text-white/60 text-lg leading-relaxed max-w-xl">Tell us about your travel interests and we'll put together the perfect journey for you.</p>
+    </div>
+  </section>
+
+  <main>
+
+    <section class="py-16 bg-cp_background_default">
+      <div class="max-w-7xl mx-auto px-8 grid md:grid-cols-3 gap-5 reveal">
+        <div class="bg-cp_background_paper rounded-2xl p-7 border border-cp_borders_main hover:border-cp_palette_secondary hover:shadow-lg transition-all duration-300 flex items-start gap-4">
+          <div class="w-12 h-12 bg-cp_palette_secondary/15 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs font-600 text-cp_palette_primary uppercase tracking-wide mb-2">Email Us</p>
+            <p class="text-sm text-cp_text_secondary mb-0.5">hello@wandrtravel.sa</p>
+            <p class="text-sm text-cp_text_secondary">trips@wandrtravel.sa</p>
+          </div>
+        </div>
+        <div class="bg-cp_background_paper rounded-2xl p-7 border border-cp_borders_main hover:border-cp_palette_secondary hover:shadow-lg transition-all duration-300 flex items-start gap-4">
+          <div class="w-12 h-12 bg-cp_palette_accent/30 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-cp_palette_primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs font-600 text-cp_palette_primary uppercase tracking-wide mb-2">Call Us</p>
+            <p class="text-sm text-cp_text_secondary mb-0.5">+966 11 000 0000</p>
+            <p class="text-xs text-cp_text_secondary">Sun – Thu · 9am – 8pm</p>
+          </div>
+        </div>
+        <div class="bg-cp_background_paper rounded-2xl p-7 border border-cp_borders_main hover:border-cp_palette_secondary hover:shadow-lg transition-all duration-300 flex items-start gap-4">
+          <div class="w-12 h-12 bg-cp_palette_secondary/15 rounded-xl flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div>
+            <p class="text-xs font-600 text-cp_palette_primary uppercase tracking-wide mb-2">Our Offices</p>
+            <p class="text-sm text-cp_text_secondary mb-0.5">Al Arid · Riyadh</p>
+            <p class="text-xs text-cp_text_secondary">Sun – Thu · 9am – 6pm</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-16 bg-cp_background_default">
+      <div class="max-w-7xl mx-auto px-8 reveal">
+        <div class="bg-cp_background_paper rounded-3xl border border-cp_borders_main shadow-lg overflow-hidden">
+          <div class="p-10">
+            <h3 class="font-display text-3xl font-700 text-cp_palette_primary mb-2">Tell Us About Your Journey</h3>
+            <p class="text-cp_text_secondary text-sm mb-8 leading-relaxed">Share your travel interests and we'll reach out with ideas, packages, and everything you need to start planning.</p>
+            <div class="grid md:grid-cols-2 gap-5 mb-5">
+              <div>
+                <label class="block text-xs font-600 text-cp_palette_primary uppercase tracking-widest mb-2">Full Name</label>
+                <input type="text" placeholder="Your full name" class="w-full border border-cp_borders_main bg-cp_background_default text-cp_palette_primary text-sm px-4 py-3 rounded-xl focus:outline-none focus:border-cp_palette_secondary transition-colors duration-300 placeholder-cp_text_secondary" />
+              </div>
+              <div>
+                <label class="block text-xs font-600 text-cp_palette_primary uppercase tracking-widest mb-2">Email</label>
+                <input type="email" placeholder="your@email.com" class="w-full border border-cp_borders_main bg-cp_background_default text-cp_palette_primary text-sm px-4 py-3 rounded-xl focus:outline-none focus:border-cp_palette_secondary transition-colors duration-300 placeholder-cp_text_secondary" />
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-5 mb-5">
+              <div>
+                <label class="block text-xs font-600 text-cp_palette_primary uppercase tracking-widest mb-2">Destinations of Interest</label>
+                <input type="text" placeholder="e.g. Japan, Patagonia, Morocco…" class="w-full border border-cp_borders_main bg-cp_background_default text-cp_palette_primary text-sm px-4 py-3 rounded-xl focus:outline-none focus:border-cp_palette_secondary transition-colors duration-300 placeholder-cp_text_secondary" />
+              </div>
+              <div>
+                <label class="block text-xs font-600 text-cp_palette_primary uppercase tracking-widest mb-2">Travel Style</label>
+                <select class="w-full border border-cp_borders_main bg-cp_background_default text-cp_palette_primary text-sm px-4 py-3 rounded-xl focus:outline-none focus:border-cp_palette_secondary transition-colors duration-300 appearance-none">
+                  <option value="">Select your style…</option>
+                  <option>Beach &amp; Relaxation</option>
+                  <option>Adventure &amp; Hiking</option>
+                  <option>Cultural Exploration</option>
+                  <option>City Break</option>
+                  <option>Luxury &amp; Wellness</option>
+                  <option>Honeymoon</option>
+                  <option>Family Travel</option>
+                  <option>Group Travel</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-5 mb-5">
+              <div>
+                <label class="block text-xs font-600 text-cp_palette_primary uppercase tracking-widest mb-2">Preferred Travel Period</label>
+                <select class="w-full border border-cp_borders_main bg-cp_background_default text-cp_palette_primary text-sm px-4 py-3 rounded-xl focus:outline-none focus:border-cp_palette_secondary transition-colors duration-300 appearance-none">
+                  <option value="">When are you thinking?</option>
+                  <option>Next 1–3 months</option>
+                  <option>3–6 months</option>
+                  <option>6–12 months</option>
+                  <option>More than a year away</option>
+                  <option>Flexible</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-600 text-cp_palette_primary uppercase tracking-widest mb-2">Group Size</label>
+                <select class="w-full border border-cp_borders_main bg-cp_background_default text-cp_palette_primary text-sm px-4 py-3 rounded-xl focus:outline-none focus:border-cp_palette_secondary transition-colors duration-300 appearance-none">
+                  <option value="">How many travelers?</option>
+                  <option>Solo</option>
+                  <option>2 people</option>
+                  <option>3–4 people</option>
+                  <option>5–8 people</option>
+                  <option>9+ people</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-7">
+              <label class="block text-xs font-600 text-cp_palette_primary uppercase tracking-widest mb-2">Tell Us More</label>
+              <textarea rows="4" placeholder="Special interests, dream experiences, must-sees, or anything else that helps us understand what the perfect journey looks like for you…" class="w-full border border-cp_borders_main bg-cp_background_default text-cp_palette_primary text-sm px-4 py-3 rounded-xl focus:outline-none focus:border-cp_palette_secondary transition-colors duration-300 placeholder-cp_text_secondary resize-none"></textarea>
+            </div>
+            <button onclick="submitForm('enquiry-success')" class="group inline-flex items-center gap-3 bg-cp_palette_secondary text-cp_text_tertiary font-600 px-10 py-4 rounded-full hover:bg-cp_palette_primary transition-colors duration-300">
+              Send My Enquiry
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </button>
+            <div id="enquiry-success" class="hidden mt-5 bg-cp_palette_accent/20 border border-cp_palette_accent text-cp_palette_primary text-sm px-6 py-4 rounded-xl">
+              <span class="font-700 text-cp_palette_secondary">✓ </span>Enquiry received! One of our travel designers will reach out within 24 hours.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-12 bg-cp_background_default">
+      <div class="max-w-7xl mx-auto px-8 reveal">
+        <div class="w-full map-frame overflow-hidden rounded-2xl border border-cp_borders_main shadow-lg">
+          <iframe src="https://maps.google.com/maps?q=Al+Arid+Riyadh+Saudi+Arabia&t=&z=13&ie=UTF8&iwloc=&output=embed" class="w-full h-full border-0" loading="lazy" title="WANDR Dubai Office"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-24 bg-cp_background_paper">
+      <div class="max-w-3xl mx-auto px-8">
+        <div class="text-center mb-14 reveal">
+          <span class="inline-block text-xs font-600 text-cp_palette_secondary bg-cp_palette_secondary/10 rounded-full px-4 py-1.5 mb-5 tracking-wide uppercase">Common Questions</span>
+          <h2 class="font-display text-5xl font-700 text-cp_palette_primary">Before You Reach Out</h2>
+        </div>
+        <div class="space-y-3 reveal">
+          <div class="bg-cp_background_default rounded-2xl overflow-hidden border border-cp_borders_main hover:border-cp_palette_secondary transition-colors duration-300">
+            <button class="faq-q w-full flex items-center justify-between px-7 py-5 text-left" onclick="toggleFaq(this)">
+              <span class="font-display text-lg font-600 text-cp_palette_primary">How far in advance should I book?</span>
+              <svg class="faq-icon w-5 h-5 text-cp_palette_secondary flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-a hidden px-7 pb-5"><p class="text-cp_text_secondary text-sm leading-relaxed">We recommend package at least 8–12 weeks in advance for most destinations, and 4–6 months for peak season travel or complex multi-destination itineraries. That said, we've put together incredible last-minute trips — just ask.</p></div>
+          </div>
+          <div class="bg-cp_background_default rounded-2xl overflow-hidden border border-cp_borders_main hover:border-cp_palette_secondary transition-colors duration-300">
+            <button class="faq-q w-full flex items-center justify-between px-7 py-5 text-left" onclick="toggleFaq(this)">
+              <span class="font-display text-lg font-600 text-cp_palette_primary">Is travel insurance included?</span>
+              <svg class="faq-icon w-5 h-5 text-cp_palette_secondary flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-a hidden px-7 pb-5"><p class="text-cp_text_secondary text-sm leading-relaxed">Comprehensive travel insurance is strongly recommended and we can arrange it on your behalf through our partner providers. We also offer 24/7 on-trip emergency support included in every package.</p></div>
+          </div>
+          <div class="bg-cp_background_default rounded-2xl overflow-hidden border border-cp_borders_main hover:border-cp_palette_secondary transition-colors duration-300">
+            <button class="faq-q w-full flex items-center justify-between px-7 py-5 text-left" onclick="toggleFaq(this)">
+              <span class="font-display text-lg font-600 text-cp_palette_primary">Can you design a completely custom itinerary?</span>
+              <svg class="faq-icon w-5 h-5 text-cp_palette_secondary flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-a hidden px-7 pb-5"><p class="text-cp_text_secondary text-sm leading-relaxed">That's exactly what we do. Every WANDR trip is designed from scratch — we don't use templates. Tell us where you want to go (or ask us to suggest somewhere), and we'll build an itinerary around exactly who you are.</p></div>
+          </div>
+          <div class="bg-cp_background_default rounded-2xl overflow-hidden border border-cp_borders_main hover:border-cp_palette_secondary transition-colors duration-300">
+            <button class="faq-q w-full flex items-center justify-between px-7 py-5 text-left" onclick="toggleFaq(this)">
+              <span class="font-display text-lg font-600 text-cp_palette_primary">What is your cancellation policy?</span>
+              <svg class="faq-icon w-5 h-5 text-cp_palette_secondary flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-a hidden px-7 pb-5"><p class="text-cp_text_secondary text-sm leading-relaxed">Cancellations made 60+ days before departure receive a full refund minus a planning fee. 30–60 days: 50% refund. Under 30 days: dependent on supplier terms. We always recommend travel insurance to protect against unexpected cancellations.</p></div>
+          </div>
+          <div class="bg-cp_background_default rounded-2xl overflow-hidden border border-cp_borders_main hover:border-cp_palette_secondary transition-colors duration-300">
+            <button class="faq-q w-full flex items-center justify-between px-7 py-5 text-left" onclick="toggleFaq(this)">
+              <span class="font-display text-lg font-600 text-cp_palette_primary">Do you arrange visas and documentation?</span>
+              <svg class="faq-icon w-5 h-5 text-cp_palette_secondary flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="faq-a hidden px-7 pb-5"><p class="text-cp_text_secondary text-sm leading-relaxed">We provide full visa guidance and documentation checklists for every destination. For many destinations we can assist with the application process directly. We make sure you never arrive unprepared.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-cp_palette_primary py-16">
+    <div class="max-w-7xl mx-auto px-8">
+      <div class="grid md:grid-cols-4 gap-10 mb-12">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2 mb-5"><svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg><span class="font-display text-xl font-700 text-cp_text_tertiary tracking-wide">WANDR</span></div>
+          <p class="text-sm text-white/40 leading-relaxed max-w-xs">Curated journeys to the world's most extraordinary places.</p>
+        </div>
+        <div>
+          <h4 class="text-xs font-600 uppercase tracking-[0.2em] text-cp_palette_secondary mb-5">Explore</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="destinations.html" class="text-white/40 hover:text-cp_palette_secondary transition-colors duration-300">Destinations</a></li>
+            <li><a href="about.html"        class="text-white/40 hover:text-cp_palette_secondary transition-colors duration-300">About Us</a></li>
+            <li><a href="contact.html"      class="text-white/40 hover:text-cp_palette_secondary transition-colors duration-300">Get in Touch</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-600 uppercase tracking-[0.2em] text-cp_palette_secondary mb-5">Contact</h4>
+          <p class="text-xs text-white/40 mb-1">hello@wandrtravel.sa</p>
+          <p class="text-xs text-white/40 mb-5">+966 11 000 0000</p>
+          <a href="contact.html" class="inline-block bg-cp_palette_secondary text-cp_text_tertiary text-sm font-600 px-6 py-2.5 rounded-full hover:bg-cp_palette_accent hover:text-cp_palette_primary transition-colors duration-300">Get in Touch</a>
+        </div>
+      </div>
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-xs text-white/25">© 2026 WANDR Travel Studio. All rights reserved.</p>
+        <div class="flex gap-6 text-xs text-white/25">
+          <a href="#" class="hover:text-white/50 transition-colors duration-300">Privacy</a>
+          <a href="#" class="hover:text-white/50 transition-colors duration-300">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){const s=document.createElement('style');s.textContent=`a,button{cursor:pointer;}body{background-color:var(--background-default);color:var(--text-secondary);font-family:"Plus Jakarta Sans",system-ui,sans-serif;overflow-x:hidden;}.page-hero{min-height:55vh;display:grid;position:relative;}.hero-page-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}.hero-page-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(26,15,0,0.9) 0%,rgba(26,15,0,0.7) 50%,rgba(26,15,0,0.4) 100%);}.hero-page-content{position:relative;z-index:10;display:flex;flex-direction:column;justify-content:flex-end;padding:8rem 0 4rem;}.map-frame{height:320px;}.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.8s ease,transform 0.8s ease;}.reveal.visible{opacity:1;transform:translateY(0);}input,textarea,select{outline:none;}input::placeholder,textarea::placeholder{color:var(--text-secondary);opacity:0.6;}`;document.head.appendChild(s);})();
+    const menuBtn=document.getElementById('menu-btn'),mobileMenu=document.getElementById('mobile-menu'),bar1=document.getElementById('bar1'),bar2=document.getElementById('bar2'),bar3=document.getElementById('bar3');let open=false;
+    if(menuBtn){menuBtn.addEventListener('click',()=>{open=!open;mobileMenu.classList.toggle('hidden');mobileMenu.classList.toggle('flex');bar1.classList.toggle('translate-y-2');bar1.classList.toggle('rotate-45');bar2.classList.toggle('opacity-0');bar3.classList.toggle('-translate-y-2');bar3.classList.toggle('-rotate-45');});if(mobileMenu)mobileMenu.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{open=false;mobileMenu.classList.add('hidden');mobileMenu.classList.remove('flex');}));}
+    
+    function submitForm(id){const m=document.getElementById(id);m.classList.remove('hidden');setTimeout(()=>m.classList.add('hidden'),7000);}
+    function toggleFaq(btn){const a=btn.nextElementSibling,icon=btn.querySelector('.faq-icon'),isOpen=!a.classList.contains('hidden');document.querySelectorAll('.faq-a').forEach(x=>x.classList.add('hidden'));document.querySelectorAll('.faq-icon').forEach(i=>i.style.transform='rotate(0deg)');if(!isOpen){a.classList.remove('hidden');icon.style.transform='rotate(180deg)';}}
+    const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}}),{threshold:0.07});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  </script>
+</body>
+</html>
