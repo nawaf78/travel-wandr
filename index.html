@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,159 +8,328 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,500;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,500;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
   <style id="dynamic-color-styles">
     @layer base {
       :root {
-        --palette-primary:    #1A0F00;
-        --palette-secondary:  #E8873A;
-        --palette-accent:     #F5C07A;
-        --palette-steel:      #8A7560;
+        --palette-primary: #1A0F00;
+        --palette-secondary: #E8873A;
+        --text-primary: #1A0F00;
+        --text-secondary: #8A7560;
+        --text-tertiary: #FFFFFF;
         --background-default: #FBF8F3;
-        --background-paper:   #FFFFFF;
-        --text-secondary:     #8A7560;
-        --text-tertiary:      #FFFFFF;
-        --borders-main:       #EDE5D8;
+        --background-paper: #FFFFFF;
+        --borders-main: #EDE5D8;
       }
-      :dir(ltr) { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+
+      :dir(ltr) {
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      }
     }
-    .bg-cp_palette_primary    { background-color: var(--palette-primary)    !important; }
-    .bg-cp_palette_secondary  { background-color: var(--palette-secondary)  !important; }
-    .bg-cp_palette_accent     { background-color: var(--palette-accent)     !important; }
-    .bg-cp_palette_steel      { background-color: var(--palette-steel)      !important; }
-    .bg-cp_background_default { background-color: var(--background-default) !important; }
-    .bg-cp_background_paper   { background-color: var(--background-paper)   !important; }
-    .text-cp_palette_primary  { color: var(--palette-primary)   !important; }
-    .text-cp_palette_secondary{ color: var(--palette-secondary) !important; }
-    .text-cp_palette_accent   { color: var(--palette-accent)    !important; }
-    .text-cp_palette_steel    { color: var(--palette-steel)     !important; }
-    .text-cp_text_secondary   { color: var(--text-secondary)    !important; }
-    .text-cp_text_tertiary    { color: var(--text-tertiary)     !important; }
-    .border-cp_borders_main      { border-color: var(--borders-main)      !important; }
-    .border-cp_palette_primary   { border-color: var(--palette-primary)   !important; }
-    .border-cp_palette_secondary { border-color: var(--palette-secondary) !important; }
-    .border-cp_palette_accent    { border-color: var(--palette-accent)    !important; }
-    .hover\:bg-cp_palette_primary:hover    { background-color: var(--palette-primary)    !important; }
-    .hover\:bg-cp_palette_secondary:hover  { background-color: var(--palette-secondary)  !important; }
-    .hover\:bg-cp_palette_accent:hover     { background-color: var(--palette-accent)     !important; }
-    .hover\:bg-cp_background_default:hover { background-color: var(--background-default) !important; }
-    .hover\:bg-cp_background_paper:hover   { background-color: var(--background-paper)   !important; }
-    .hover\:text-cp_palette_primary:hover  { color: var(--palette-primary)   !important; }
-    .hover\:text-cp_palette_secondary:hover{ color: var(--palette-secondary) !important; }
-    .hover\:text-cp_palette_accent:hover   { color: var(--palette-accent)    !important; }
-    .hover\:text-cp_text_tertiary:hover    { color: var(--text-tertiary)     !important; }
-    .hover\:border-cp_palette_primary:hover   { border-color: var(--palette-primary)   !important; }
-    .hover\:border-cp_palette_secondary:hover { border-color: var(--palette-secondary) !important; }
-    .hover\:border-cp_palette_accent:hover    { border-color: var(--palette-accent)    !important; }
-    .focus\:border-cp_palette_secondary:focus { border-color: var(--palette-secondary) !important; }
-    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+
+    .bg-cp_palette_primary {
+      background-color: var(--palette-primary) !important;
+    }
+
+    .bg-cp_palette_secondary {
+      background-color: var(--palette-secondary) !important;
+    }
+
+    .bg-cp_background_default {
+      background-color: var(--background-default) !important;
+    }
+
+    .bg-cp_background_paper {
+      background-color: var(--background-paper) !important;
+    }
+
+    .bg-cp_palette_primary\/10 {
+      background-color: color-mix(in srgb, var(--palette-primary) 10%, transparent) !important;
+    }
+
+    .bg-cp_palette_primary\/8 {
+      background-color: color-mix(in srgb, var(--palette-primary) 8%, transparent) !important;
+    }
+
+    .bg-cp_palette_secondary\/10 {
+      background-color: color-mix(in srgb, var(--palette-secondary) 10%, transparent) !important;
+    }
+
+    .bg-cp_palette_secondary\/15 {
+      background-color: color-mix(in srgb, var(--palette-secondary) 15%, transparent) !important;
+    }
+
+    .bg-cp_palette_secondary\/20 {
+      background-color: color-mix(in srgb, var(--palette-secondary) 20%, transparent) !important;
+    }
+
+    .bg-cp_background_paper_10 {
+      background-color: rgba(255, 255, 255, 0.10) !important;
+    }
+
+    .bg-cp_background_paper_20 {
+      background-color: rgba(255, 255, 255, 0.20) !important;
+    }
+
+    .text-cp_palette_primary {
+      color: var(--palette-primary) !important;
+    }
+
+    .text-cp_palette_secondary {
+      color: var(--palette-secondary) !important;
+    }
+
+    .text-cp_text_primary {
+      color: var(--text-primary) !important;
+    }
+
+    .text-cp_text_secondary {
+      color: var(--text-secondary) !important;
+    }
+
+    .text-cp_text_tertiary {
+      color: var(--text-tertiary) !important;
+    }
+
+    .text-cp_text_tertiary_80 {
+      color: rgba(255, 255, 255, 0.80) !important;
+    }
+
+    .text-cp_text_tertiary_75 {
+      color: rgba(255, 255, 255, 0.75) !important;
+    }
+
+    .text-cp_text_tertiary_70 {
+      color: rgba(255, 255, 255, 0.70) !important;
+    }
+
+    .text-cp_text_tertiary_60 {
+      color: rgba(255, 255, 255, 0.60) !important;
+    }
+
+    .text-cp_text_tertiary_50 {
+      color: rgba(255, 255, 255, 0.50) !important;
+    }
+
+    .text-cp_text_tertiary_40 {
+      color: rgba(255, 255, 255, 0.40) !important;
+    }
+
+    .text-cp_text_tertiary_30 {
+      color: rgba(255, 255, 255, 0.30) !important;
+    }
+
+    .text-cp_text_tertiary_25 {
+      color: rgba(255, 255, 255, 0.25) !important;
+    }
+
+    .border-cp_borders_main {
+      border-color: var(--borders-main) !important;
+    }
+
+    .border-cp_text_tertiary_50 {
+      border-color: rgba(255, 255, 255, 0.50) !important;
+    }
+
+    .border-cp_text_tertiary_30 {
+      border-color: rgba(255, 255, 255, 0.30) !important;
+    }
+
+    .border-cp_text_tertiary_20 {
+      border-color: rgba(255, 255, 255, 0.20) !important;
+    }
+
+    .border-cp_text_tertiary_10 {
+      border-color: rgba(255, 255, 255, 0.10) !important;
+    }
+
+    .hover\:bg-cp_palette_primary:hover {
+      background-color: var(--palette-primary) !important;
+    }
+
+    .hover\:bg-cp_palette_secondary:hover {
+      background-color: var(--palette-secondary) !important;
+    }
+
+    .hover\:bg-cp_background_default:hover {
+      background-color: var(--background-default) !important;
+    }
+
+    .hover\:bg-cp_background_paper:hover {
+      background-color: var(--background-paper) !important;
+    }
+
+    .hover\:bg-cp_background_paper_10:hover {
+      background-color: rgba(255, 255, 255, 0.10) !important;
+    }
+
+    .hover\:text-cp_palette_primary:hover {
+      color: var(--palette-primary) !important;
+    }
+
+    .hover\:text-cp_palette_secondary:hover {
+      color: var(--palette-secondary) !important;
+    }
+
+    .hover\:text-cp_text_primary:hover {
+      color: var(--text-primary) !important;
+    }
+
+    .hover\:text-cp_text_tertiary:hover {
+      color: var(--text-tertiary) !important;
+    }
+
+    .hover\:text-cp_text_tertiary_50:hover {
+      color: rgba(255, 255, 255, 0.50) !important;
+    }
+
+    .hover\:border-cp_text_tertiary:hover {
+      border-color: rgba(255, 255, 255, 1.0) !important;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
   </style>
 </head>
+
 <body>
 
   <header id="navbar" class="fixed w-full z-50 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-8 py-5 grid grid-cols-3 items-center" id="nav-inner">
       <nav class="hidden md:flex items-center gap-8 text-sm font-500">
-        <a href="index.html"        class="nav-link text-cp_text_tertiary hover:text-cp_palette_accent transition-colors duration-300">Home</a>
-        <a href="destinations.html" class="nav-link text-cp_text_tertiary hover:text-cp_palette_accent transition-colors duration-300">Destinations</a>
+        <a href="index.html"
+          class="nav-link text-cp_text_tertiary hover:text-cp_palette_secondary transition-colors duration-300"><span>Home</span></a>
+        <a href="destinations.html"
+          class="nav-link text-cp_text_tertiary hover:text-cp_palette_secondary transition-colors duration-300"><span>Destinations</span></a>
       </nav>
       <div class="flex justify-center">
         <a href="index.html" class="flex items-center gap-2" id="nav-logo">
-          <svg class="w-7 h-7 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+          <svg class="w-7 h-7 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
+          </svg>
           <span class="font-display text-2xl font-700 text-cp_text_tertiary tracking-wide">WANDR</span>
         </a>
       </div>
       <div class="hidden md:flex items-center justify-end gap-8 text-sm font-500">
-        <a href="about.html"   class="nav-link text-cp_text_tertiary hover:text-cp_palette_accent transition-colors duration-300">About</a>
-        <a href="contact.html" class="bg-cp_palette_secondary text-cp_text_tertiary px-6 py-2.5 rounded-full hover:bg-cp_palette_primary transition-colors duration-300 font-600">Get in Touch</a>
+        <a href="about.html"
+          class="nav-link text-cp_text_tertiary hover:text-cp_palette_secondary transition-colors duration-300"><span>About</span></a>
+        <a href="contact.html"
+          class="bg-cp_palette_secondary text-cp_text_tertiary px-6 py-2.5 rounded-full hover:bg-cp_palette_primary transition-colors duration-300 font-600"><span>Get
+            in Touch</span></a>
       </div>
-      <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 focus:outline-none justify-self-end" aria-label="Toggle menu">
-        <span id="bar1" class="block w-6 h-0.5 bg-white rounded transition-all duration-300"></span>
-        <span id="bar2" class="block w-6 h-0.5 bg-white rounded transition-all duration-300"></span>
-        <span id="bar3" class="block w-6 h-0.5 bg-white rounded transition-all duration-300"></span>
+      <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 focus:outline-none justify-self-end"
+        aria-label="Toggle menu">
+        <span id="bar1" class="block w-6 h-0.5 bg-cp_background_paper rounded transition-all duration-300"></span>
+        <span id="bar2" class="block w-6 h-0.5 bg-cp_background_paper rounded transition-all duration-300"></span>
+        <span id="bar3" class="block w-6 h-0.5 bg-cp_background_paper rounded transition-all duration-300"></span>
       </button>
     </div>
-    <div id="mobile-menu" class="md:hidden hidden flex-col items-center gap-7 py-10 text-sm font-500 bg-cp_palette_primary">
-      <a href="index.html"        class="text-cp_text_tertiary hover:text-cp_palette_accent transition-colors duration-300">Home</a>
-      <a href="destinations.html" class="text-cp_text_tertiary hover:text-cp_palette_accent transition-colors duration-300">Destinations</a>
-      <a href="about.html"        class="text-cp_text_tertiary hover:text-cp_palette_accent transition-colors duration-300">About</a>
-      <a href="contact.html"      class="bg-cp_palette_secondary text-cp_text_tertiary px-8 py-3 rounded-full font-600">Get in Touch</a>
+    <div id="mobile-menu"
+      class="md:hidden hidden flex-col items-center gap-7 py-10 text-sm font-500 bg-cp_palette_primary">
+      <a href="index.html"
+        class="text-cp_text_tertiary hover:text-cp_palette_secondary transition-colors duration-300"><span>Home</span></a>
+      <a href="destinations.html"
+        class="text-cp_text_tertiary hover:text-cp_palette_secondary transition-colors duration-300"><span>Destinations</span></a>
+      <a href="about.html"
+        class="text-cp_text_tertiary hover:text-cp_palette_secondary transition-colors duration-300"><span>About</span></a>
+      <a href="contact.html"
+        class="bg-cp_palette_secondary text-cp_text_tertiary px-8 py-3 rounded-full font-600"><span>Get in
+          Touch</span></a>
     </div>
   </header>
 
   <section class="hero-section">
-    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1800&auto=format&fit=crop" alt="Travel destination" class="hero-bg-img" />
-    <div class="hero-overlay"></div>
-    <div class="hero-content max-w-7xl mx-auto px-8">
-      <p class="text-cp_palette_accent text-sm font-600 tracking-[0.3em] uppercase mb-6">Discover the World Differently</p>
-      <h1 class="font-display text-6xl md:text-7xl lg:text-8xl font-700 text-cp_text_tertiary leading-[1.0] mb-8">
+    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1800&auto=format&fit=crop"
+      alt="Travel destination" class="hero-bg-img" />
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-content max-w-7xl mx-auto px-5 sm:px-8">
+      <p class="text-cp_palette_secondary text-sm font-600 tracking-[0.3em] uppercase mb-6">Discover the World
+        Differently</p>
+      <h1
+        class="font-display text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-700 text-cp_text_tertiary leading-[1.05] mb-8">
         The world is<br />waiting for <em class="italic font-400 text-cp_palette_secondary">you</em>.
       </h1>
-      <p class="text-white/70 text-lg leading-relaxed max-w-xl mb-12">Curated journeys to the world's most extraordinary places — crafted around your story, your pace, your sense of wonder.</p>
+      <p class="text-cp_text_tertiary_70 text-lg leading-relaxed max-w-xl mb-12">Curated journeys to the world's most
+        extraordinary places — crafted around your story, your pace, your sense of wonder.</p>
       <div class="flex flex-col sm:flex-row gap-4">
-        <a href="destinations.html" class="group inline-flex items-center justify-center gap-3 bg-cp_palette_secondary text-cp_text_tertiary font-600 px-8 py-4 rounded-full hover:bg-cp_palette_accent hover:text-cp_palette_primary transition-all duration-300">
-          Explore Destinations
-          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        <a href="destinations.html"
+          class="group inline-flex items-center justify-center gap-3 bg-cp_palette_secondary text-cp_text_tertiary font-600 px-8 py-4 rounded-full hover:bg-cp_palette_secondary hover:text-cp_palette_primary transition-all duration-300"><span>Explore
+            Destinations</span>
+          <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none"
+            stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
         </a>
-        <a href="contact.html" class="inline-flex items-center justify-center gap-3 border-2 border-white/50 text-cp_text_tertiary font-500 px-8 py-4 rounded-full hover:border-white hover:bg-white/10 transition-all duration-300">View Packages</a>
+        <a href="contact.html"
+          class="inline-flex items-center justify-center gap-3 border-2 border-cp_text_tertiary_50 text-cp_text_tertiary font-500 px-8 py-4 rounded-full hover:border-cp_text_tertiary hover:bg-cp_background_paper_10 transition-all duration-300"><span>View
+            Packages</span></a>
       </div>
-      <div class="flex items-center gap-10 mt-16 pt-8 border-t border-white/20">
+      <div class="flex items-center gap-5 sm:gap-10 mt-10 sm:mt-16 pt-6 sm:pt-8 border-t border-cp_text_tertiary_20">
         <div>
-          <p class="font-display text-3xl font-700 text-cp_text_tertiary">12k<span class="text-cp_palette_secondary">+</span></p>
-          <p class="text-white/50 text-xs uppercase tracking-widest mt-1">Happy Travelers</p>
+          <p class="font-display text-3xl font-700 text-cp_text_tertiary">12k<span
+              class="text-cp_palette_secondary">+</span></p>
+          <p class="text-cp_text_tertiary_50 text-xs uppercase tracking-widest mt-1">Happy Travelers</p>
         </div>
         <div>
-          <p class="font-display text-3xl font-700 text-cp_text_tertiary">85<span class="text-cp_palette_secondary">+</span></p>
-          <p class="text-white/50 text-xs uppercase tracking-widest mt-1">Destinations</p>
+          <p class="font-display text-3xl font-700 text-cp_text_tertiary">85<span
+              class="text-cp_palette_secondary">+</span></p>
+          <p class="text-cp_text_tertiary_50 text-xs uppercase tracking-widest mt-1">Destinations</p>
         </div>
         <div>
-          <p class="font-display text-3xl font-700 text-cp_text_tertiary">4.9<span class="text-cp_palette_secondary">★</span></p>
-          <p class="text-white/50 text-xs uppercase tracking-widest mt-1">Average Rating</p>
+          <p class="font-display text-3xl font-700 text-cp_text_tertiary">4.9<span
+              class="text-cp_palette_secondary">★</span></p>
+          <p class="text-cp_text_tertiary_50 text-xs uppercase tracking-widest mt-1">Average Rating</p>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="overflow-hidden bg-cp_palette_primary border-t border-white/10">
+  <div class="overflow-hidden bg-cp_palette_primary border-t border-cp_text_tertiary_10">
     <div class="marquee-track flex items-center py-4">
       <div class="marquee-inner flex items-center shrink-0">
-        <span class="text-xs font-500 text-white/40 uppercase tracking-[0.3em] px-8">Santorini</span>
+        <span class="text-xs font-500 text-cp_text_tertiary_40 uppercase tracking-[0.2em] px-4 sm:px-8">Santorini</span>
         <span class="text-cp_palette_secondary mx-2">✦</span>
-        <span class="text-xs font-500 text-white/40 uppercase tracking-[0.3em] px-8">Bali</span>
+        <span class="text-xs font-500 text-cp_text_tertiary_40 uppercase tracking-[0.2em] px-4 sm:px-8">Bali</span>
         <span class="text-cp_palette_secondary mx-2">✦</span>
-        <span class="text-xs font-500 text-white/40 uppercase tracking-[0.3em] px-8">Kyoto</span>
+        <span class="text-xs font-500 text-cp_text_tertiary_40 uppercase tracking-[0.2em] px-4 sm:px-8">Kyoto</span>
         <span class="text-cp_palette_secondary mx-2">✦</span>
-        <span class="text-xs font-500 text-white/40 uppercase tracking-[0.3em] px-8">Maldives</span>
+        <span class="text-xs font-500 text-cp_text_tertiary_40 uppercase tracking-[0.2em] px-4 sm:px-8">Maldives</span>
         <span class="text-cp_palette_secondary mx-2">✦</span>
-        <span class="text-xs font-500 text-white/40 uppercase tracking-[0.3em] px-8">Patagonia</span>
+        <span class="text-xs font-500 text-cp_text_tertiary_40 uppercase tracking-[0.2em] px-4 sm:px-8">Patagonia</span>
         <span class="text-cp_palette_secondary mx-2">✦</span>
-        <span class="text-xs font-500 text-white/40 uppercase tracking-[0.3em] px-8">Morocco</span>
+        <span class="text-xs font-500 text-cp_text_tertiary_40 uppercase tracking-[0.2em] px-4 sm:px-8">Morocco</span>
         <span class="text-cp_palette_secondary mx-2">✦</span>
-        <span class="text-xs font-500 text-white/40 uppercase tracking-[0.3em] px-8">Iceland</span>
+        <span class="text-xs font-500 text-cp_text_tertiary_40 uppercase tracking-[0.2em] px-4 sm:px-8">Iceland</span>
         <span class="text-cp_palette_secondary mx-2">✦</span>
-        <span class="text-xs font-500 text-white/40 uppercase tracking-[0.3em] px-8">Amalfi Coast</span>
+        <span class="text-xs font-500 text-cp_text_tertiary_40 uppercase tracking-[0.2em] px-4 sm:px-8">Amalfi
+          Coast</span>
         <span class="text-cp_palette_secondary mx-2">✦</span>
-        <span class="text-xs font-500 text-white/40 uppercase tracking-[0.3em] px-8">Petra</span>
+        <span class="text-xs font-500 text-cp_text_tertiary_40 uppercase tracking-[0.2em] px-4 sm:px-8">Petra</span>
         <span class="text-cp_palette_secondary mx-2">✦</span>
       </div>
       <div class="marquee-inner flex items-center shrink-0" aria-hidden="true">
-        <span class="text-xs font-500 text-white/40 uppercase tracking-[0.3em] px-8">Santorini</span>
+        <span class="text-xs font-500 text-cp_text_tertiary_40 uppercase tracking-[0.2em] px-4 sm:px-8">Santorini</span>
         <span class="text-cp_palette_secondary mx-2">✦</span>
-        <span class="text-xs font-500 text-white/40 uppercase tracking-[0.3em] px-8">Bali</span>
+        <span class="text-xs font-500 text-cp_text_tertiary_40 uppercase tracking-[0.2em] px-4 sm:px-8">Bali</span>
         <span class="text-cp_palette_secondary mx-2">✦</span>
-        <span class="text-xs font-500 text-white/40 uppercase tracking-[0.3em] px-8">Kyoto</span>
+        <span class="text-xs font-500 text-cp_text_tertiary_40 uppercase tracking-[0.2em] px-4 sm:px-8">Kyoto</span>
         <span class="text-cp_palette_secondary mx-2">✦</span>
-        <span class="text-xs font-500 text-white/40 uppercase tracking-[0.3em] px-8">Maldives</span>
+        <span class="text-xs font-500 text-cp_text_tertiary_40 uppercase tracking-[0.2em] px-4 sm:px-8">Maldives</span>
         <span class="text-cp_palette_secondary mx-2">✦</span>
-        <span class="text-xs font-500 text-white/40 uppercase tracking-[0.3em] px-8">Patagonia</span>
+        <span class="text-xs font-500 text-cp_text_tertiary_40 uppercase tracking-[0.2em] px-4 sm:px-8">Patagonia</span>
         <span class="text-cp_palette_secondary mx-2">✦</span>
-        <span class="text-xs font-500 text-white/40 uppercase tracking-[0.3em] px-8">Morocco</span>
+        <span class="text-xs font-500 text-cp_text_tertiary_40 uppercase tracking-[0.2em] px-4 sm:px-8">Morocco</span>
         <span class="text-cp_palette_secondary mx-2">✦</span>
-        <span class="text-xs font-500 text-white/40 uppercase tracking-[0.3em] px-8">Iceland</span>
+        <span class="text-xs font-500 text-cp_text_tertiary_40 uppercase tracking-[0.2em] px-4 sm:px-8">Iceland</span>
         <span class="text-cp_palette_secondary mx-2">✦</span>
-        <span class="text-xs font-500 text-white/40 uppercase tracking-[0.3em] px-8">Amalfi Coast</span>
+        <span class="text-xs font-500 text-cp_text_tertiary_40 uppercase tracking-[0.2em] px-4 sm:px-8">Amalfi
+          Coast</span>
         <span class="text-cp_palette_secondary mx-2">✦</span>
-        <span class="text-xs font-500 text-white/40 uppercase tracking-[0.3em] px-8">Petra</span>
+        <span class="text-xs font-500 text-cp_text_tertiary_40 uppercase tracking-[0.2em] px-4 sm:px-8">Petra</span>
         <span class="text-cp_palette_secondary mx-2">✦</span>
       </div>
     </div>
@@ -168,55 +338,78 @@
   <main>
 
     <section class="py-28 bg-cp_background_default">
-      <div class="max-w-7xl mx-auto px-8">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <div class="flex items-end justify-between mb-16 reveal">
           <div>
-            <span class="inline-block text-xs font-600 text-cp_palette_secondary bg-cp_palette_secondary/10 rounded-full px-4 py-1.5 mb-4 tracking-wide uppercase">Featured Destinations</span>
-            <h2 class="font-display text-5xl md:text-6xl font-700 text-cp_palette_primary leading-tight">Where will you<br /><em class="italic font-400 text-cp_palette_secondary">go next</em>?</h2>
+            <span
+              class="inline-block text-xs font-600 text-cp_palette_secondary bg-cp_palette_secondary/10 rounded-full px-4 py-1.5 mb-4 tracking-wide uppercase">Featured
+              Destinations</span>
+            <h2
+              class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-700 text-cp_palette_primary leading-tight">
+              Where will you<br /><em class="italic font-400 text-cp_palette_secondary">go next</em>?</h2>
           </div>
-          <a href="destinations.html" class="hidden md:inline-flex items-center gap-2 text-sm font-600 text-cp_palette_primary hover:text-cp_palette_secondary border-b-2 border-cp_palette_secondary pb-0.5 transition-colors duration-300 group">
-            All Destinations
-            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          <a href="destinations.html"
+            class="hidden md:inline-flex items-center gap-2 text-sm font-600 text-cp_palette_primary hover:text-cp_palette_secondary border-b-2 pb-0.5 transition-colors duration-300 group"><span>All
+              Destinations</span>
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none"
+              stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
           </a>
         </div>
-        <div class="grid md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <a href="destinations.html" class="dest-card group block rounded-2xl overflow-hidden reveal">
             <div class="overflow-hidden aspect-[3/4]">
-              <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?q=80&w=600&auto=format&fit=crop" alt="Santorini" class="w-full h-full object-cover dest-img" />
+              <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?q=80&w=600&auto=format&fit=crop"
+                alt="Santorini" class="w-full h-full object-cover dest-img" />
             </div>
             <div class="bg-cp_background_paper px-6 py-5 border border-cp_borders_main border-t-0 rounded-b-2xl">
               <div class="flex items-start justify-between mb-2">
-                <h3 class="font-display text-2xl font-600 text-cp_palette_primary group-hover:text-cp_palette_secondary transition-colors duration-300">Santorini</h3>
-                <span class="text-xs font-600 bg-cp_palette_secondary/10 text-cp_palette_secondary rounded-full px-3 py-1">Beach</span>
+                <h3
+                  class="font-display text-2xl font-600 text-cp_palette_primary group-hover:text-cp_palette_secondary transition-colors duration-300">
+                  Santorini</h3>
+                <span
+                  class="text-xs font-600 bg-cp_palette_secondary/10 text-cp_palette_secondary rounded-full px-3 py-1">Beach</span>
               </div>
               <p class="text-cp_text_secondary text-sm mb-3">Greece · Classic Island Escape</p>
-              <p class="text-cp_text_secondary text-sm leading-relaxed">Volcanic cliffs, whitewashed villages, and sunsets that stop time. The Aegean at its most iconic.</p>
+              <p class="text-cp_text_secondary text-sm leading-relaxed">Volcanic cliffs, whitewashed villages, and
+                sunsets that stop time. The Aegean at its most iconic.</p>
             </div>
           </a>
           <a href="destinations.html" class="dest-card group block rounded-2xl overflow-hidden reveal">
             <div class="overflow-hidden aspect-[3/4]">
-              <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?q=80&w=600&auto=format&fit=crop" alt="Bali" class="w-full h-full object-cover dest-img" />
+              <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?q=80&w=600&auto=format&fit=crop"
+                alt="Bali" class="w-full h-full object-cover dest-img" />
             </div>
             <div class="bg-cp_background_paper px-6 py-5 border border-cp_borders_main border-t-0 rounded-b-2xl">
               <div class="flex items-start justify-between mb-2">
-                <h3 class="font-display text-2xl font-600 text-cp_palette_primary group-hover:text-cp_palette_secondary transition-colors duration-300">Bali</h3>
-                <span class="text-xs font-600 bg-cp_palette_accent/20 text-cp_palette_primary rounded-full px-3 py-1">Cultural</span>
+                <h3
+                  class="font-display text-2xl font-600 text-cp_palette_primary group-hover:text-cp_palette_secondary transition-colors duration-300">
+                  Bali</h3>
+                <span
+                  class="text-xs font-600 bg-cp_palette_secondary/20 text-cp_palette_primary rounded-full px-3 py-1">Cultural</span>
               </div>
               <p class="text-cp_text_secondary text-sm mb-3">Indonesia · Cultural Immersion Package</p>
-              <p class="text-cp_text_secondary text-sm leading-relaxed">Ancient temples, terraced rice fields, and a spiritual energy that transforms every traveler who arrives.</p>
+              <p class="text-cp_text_secondary text-sm leading-relaxed">Ancient temples, terraced rice fields, and a
+                spiritual energy that transforms every traveler who arrives.</p>
             </div>
           </a>
           <a href="destinations.html" class="dest-card group block rounded-2xl overflow-hidden reveal">
             <div class="overflow-hidden aspect-[3/4]">
-              <img src="https://images.unsplash.com/photo-1492571350019-22de08371fd3?q=80&w=600&auto=format&fit=crop" alt="Kyoto" class="w-full h-full object-cover dest-img" />
+              <img src="https://images.unsplash.com/photo-1492571350019-22de08371fd3?q=80&w=600&auto=format&fit=crop"
+                alt="Kyoto" class="w-full h-full object-cover dest-img" />
             </div>
             <div class="bg-cp_background_paper px-6 py-5 border border-cp_borders_main border-t-0 rounded-b-2xl">
               <div class="flex items-start justify-between mb-2">
-                <h3 class="font-display text-2xl font-600 text-cp_palette_primary group-hover:text-cp_palette_secondary transition-colors duration-300">Kyoto</h3>
-                <span class="text-xs font-600 bg-cp_palette_primary/10 text-cp_palette_primary rounded-full px-3 py-1">City</span>
+                <h3
+                  class="font-display text-2xl font-600 text-cp_palette_primary group-hover:text-cp_palette_secondary transition-colors duration-300">
+                  Kyoto</h3>
+                <span
+                  class="text-xs font-600 bg-cp_palette_primary/10 text-cp_palette_primary rounded-full px-3 py-1">City</span>
               </div>
               <p class="text-cp_text_secondary text-sm mb-3">Japan · Heritage &amp; Temples Package</p>
-              <p class="text-cp_text_secondary text-sm leading-relaxed">1,000 temples, bamboo groves, and tea ceremony — Japan's soul in a single city.</p>
+              <p class="text-cp_text_secondary text-sm leading-relaxed">1,000 temples, bamboo groves, and tea ceremony —
+                Japan's soul in a single city.</p>
             </div>
           </a>
         </div>
@@ -226,54 +419,84 @@
     <section class="py-28 bg-cp_background_paper">
       <div class="max-w-7xl mx-auto px-8 grid md:grid-cols-2 gap-20 items-center">
         <div class="reveal">
-          <span class="inline-block text-xs font-600 text-cp_palette_secondary bg-cp_palette_secondary/10 rounded-full px-4 py-1.5 mb-6 tracking-wide uppercase">Why WANDR</span>
-          <h2 class="font-display text-5xl md:text-6xl font-700 text-cp_palette_primary leading-tight mb-10">Travel that feels <em class="italic font-400 text-cp_palette_secondary">different</em>.</h2>
+          <span
+            class="inline-block text-xs font-600 text-cp_palette_secondary bg-cp_palette_secondary/10 rounded-full px-4 py-1.5 mb-6 tracking-wide uppercase">Why
+            WANDR</span>
+          <h2 class="font-display text-5xl md:text-6xl font-700 text-cp_palette_primary leading-tight mb-10">Travel that
+            feels <em class="italic font-400 text-cp_palette_secondary">different</em>.</h2>
           <div class="space-y-7">
-            <div class="flex items-start gap-5 p-5 rounded-2xl bg-cp_background_default border border-cp_borders_main hover:border-cp_palette_secondary hover:shadow-md transition-all duration-300">
-              <div class="w-12 h-12 bg-cp_palette_secondary/15 rounded-xl flex items-center justify-center flex-shrink-0">
-                <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+            <div
+              class="flex items-start gap-5 p-5 rounded-2xl bg-cp_background_default border border-cp_borders_main hover:shadow-md transition-all duration-300">
+              <div
+                class="w-12 h-12 bg-cp_palette_secondary/15 rounded-xl flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                </svg>
               </div>
               <div>
                 <h3 class="font-display text-xl font-600 text-cp_palette_primary mb-1">Bespoke Itineraries</h3>
-                <p class="text-cp_text_secondary text-sm leading-relaxed">Every trip is designed from scratch around you — your pace, your interests, your budget. No copy-paste packages.</p>
+                <p class="text-cp_text_secondary text-sm leading-relaxed">Every trip is designed from scratch around you
+                  — your pace, your interests, your budget. No copy-paste packages.</p>
               </div>
             </div>
-            <div class="flex items-start gap-5 p-5 rounded-2xl bg-cp_background_default border border-cp_borders_main hover:border-cp_palette_secondary hover:shadow-md transition-all duration-300">
-              <div class="w-12 h-12 bg-cp_palette_accent/30 rounded-xl flex items-center justify-center flex-shrink-0">
-                <svg class="w-6 h-6 text-cp_palette_primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <div
+              class="flex items-start gap-5 p-5 rounded-2xl bg-cp_background_default border border-cp_borders_main hover:shadow-md transition-all duration-300">
+              <div
+                class="w-12 h-12 bg-cp_palette_secondary/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-cp_palette_primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
               </div>
               <div>
                 <h3 class="font-display text-xl font-600 text-cp_palette_primary mb-1">Local Expert Guides</h3>
-                <p class="text-cp_text_secondary text-sm leading-relaxed">We partner with curated local guides in every destination — people who live, breathe, and love the places they show you.</p>
+                <p class="text-cp_text_secondary text-sm leading-relaxed">We partner with curated local guides in every
+                  destination — people who live, breathe, and love the places they show you.</p>
               </div>
             </div>
-            <div class="flex items-start gap-5 p-5 rounded-2xl bg-cp_background_default border border-cp_borders_main hover:border-cp_palette_secondary hover:shadow-md transition-all duration-300">
-              <div class="w-12 h-12 bg-cp_palette_secondary/15 rounded-xl flex items-center justify-center flex-shrink-0">
-                <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            <div
+              class="flex items-start gap-5 p-5 rounded-2xl bg-cp_background_default border border-cp_borders_main hover:shadow-md transition-all duration-300">
+              <div
+                class="w-12 h-12 bg-cp_palette_secondary/15 rounded-xl flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
               </div>
               <div>
                 <h3 class="font-display text-xl font-600 text-cp_palette_primary mb-1">24/7 On-Trip Support</h3>
-                <p class="text-cp_text_secondary text-sm leading-relaxed">Our team is always reachable while you travel — flight delays, last-minute changes, or just a recommendation. We've got you.</p>
+                <p class="text-cp_text_secondary text-sm leading-relaxed">Our team is always reachable while you travel
+                  — flight delays, last-minute changes, or just a recommendation. We've got you.</p>
               </div>
             </div>
-            <div class="flex items-start gap-5 p-5 rounded-2xl bg-cp_background_default border border-cp_borders_main hover:border-cp_palette_secondary hover:shadow-md transition-all duration-300">
-              <div class="w-12 h-12 bg-cp_palette_accent/30 rounded-xl flex items-center justify-center flex-shrink-0">
-                <svg class="w-6 h-6 text-cp_palette_primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+            <div
+              class="flex items-start gap-5 p-5 rounded-2xl bg-cp_background_default border border-cp_borders_main hover:shadow-md transition-all duration-300">
+              <div
+                class="w-12 h-12 bg-cp_palette_secondary/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-cp_palette_primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
+                </svg>
               </div>
               <div>
                 <h3 class="font-display text-xl font-600 text-cp_palette_primary mb-1">Sustainable Travel</h3>
-                <p class="text-cp_text_secondary text-sm leading-relaxed">We offset every trip's carbon footprint and partner only with hotels and operators who prioritise people and the planet.</p>
+                <p class="text-cp_text_secondary text-sm leading-relaxed">We offset every trip's carbon footprint and
+                  partner only with hotels and operators who prioritise people and the planet.</p>
               </div>
             </div>
           </div>
         </div>
         <div class="reveal">
-          <div class="grid grid-cols-2 gap-4">
+          <div class="grid grid-cols-2 gap-3 sm:gap-4">
             <div class="rounded-2xl overflow-hidden aspect-[3/4]">
-              <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?q=80&w=600&auto=format&fit=crop" alt="Travel experience" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+              <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?q=80&w=600&auto=format&fit=crop"
+                alt="Travel experience"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
             </div>
             <div class="rounded-2xl overflow-hidden aspect-[3/4] mt-10">
-              <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=600&auto=format&fit=crop" alt="Adventure" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+              <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=600&auto=format&fit=crop"
+                alt="Adventure" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
             </div>
           </div>
         </div>
@@ -283,20 +506,24 @@
     <section class="py-20 bg-cp_palette_primary">
       <div class="max-w-7xl mx-auto px-8 grid grid-cols-2 md:grid-cols-4 gap-8 reveal">
         <div class="text-center">
-          <p class="font-display text-5xl font-700 text-cp_text_tertiary mb-2">12k<span class="text-cp_palette_secondary">+</span></p>
-          <p class="text-white/50 text-xs uppercase tracking-widest font-500">Happy Travelers</p>
+          <p class="font-display text-5xl font-700 text-cp_text_tertiary mb-2">12k<span
+              class="text-cp_palette_secondary">+</span></p>
+          <p class="text-cp_text_tertiary_50 text-xs uppercase tracking-widest font-500">Happy Travelers</p>
         </div>
         <div class="text-center">
-          <p class="font-display text-5xl font-700 text-cp_text_tertiary mb-2">85<span class="text-cp_palette_secondary">+</span></p>
-          <p class="text-white/50 text-xs uppercase tracking-widest font-500">Destinations</p>
+          <p class="font-display text-5xl font-700 text-cp_text_tertiary mb-2">85<span
+              class="text-cp_palette_secondary">+</span></p>
+          <p class="text-cp_text_tertiary_50 text-xs uppercase tracking-widest font-500">Destinations</p>
         </div>
         <div class="text-center">
-          <p class="font-display text-5xl font-700 text-cp_text_tertiary mb-2">98<span class="text-cp_palette_secondary">%</span></p>
-          <p class="text-white/50 text-xs uppercase tracking-widest font-500">Return Rate</p>
+          <p class="font-display text-5xl font-700 text-cp_text_tertiary mb-2">98<span
+              class="text-cp_palette_secondary">%</span></p>
+          <p class="text-cp_text_tertiary_50 text-xs uppercase tracking-widest font-500">Return Rate</p>
         </div>
         <div class="text-center">
-          <p class="font-display text-5xl font-700 text-cp_text_tertiary mb-2">12<span class="text-cp_palette_secondary">yr</span></p>
-          <p class="text-white/50 text-xs uppercase tracking-widest font-500">Years of Journeys</p>
+          <p class="font-display text-5xl font-700 text-cp_text_tertiary mb-2">12<span
+              class="text-cp_palette_secondary">yr</span></p>
+          <p class="text-cp_text_tertiary_50 text-xs uppercase tracking-widest font-500">Years of Journeys</p>
         </div>
       </div>
     </section>
@@ -304,17 +531,23 @@
     <section class="py-28 bg-cp_background_default">
       <div class="max-w-7xl mx-auto px-8 grid md:grid-cols-[1fr_1.8fr] gap-16 items-center reveal">
         <div class="rounded-2xl overflow-hidden aspect-[3/4]">
-          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=700&auto=format&fit=crop" alt="Traveler" class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700" />
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=700&auto=format&fit=crop"
+            alt="Traveler"
+            class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700" />
         </div>
         <div>
-          <span class="inline-block text-xs font-600 text-cp_palette_secondary bg-cp_palette_secondary/10 rounded-full px-4 py-1.5 mb-7 tracking-wide uppercase">Traveler Story</span>
+          <span
+            class="inline-block text-xs font-600 text-cp_palette_secondary bg-cp_palette_secondary/10 rounded-full px-4 py-1.5 mb-7 tracking-wide uppercase">Traveler
+            Story</span>
           <div class="font-display text-8xl text-cp_palette_secondary/20 leading-none -ml-2 mb-2">"</div>
-          <blockquote class="font-display text-3xl md:text-4xl font-400 italic text-cp_palette_primary leading-[1.3] mb-10">
+          <blockquote
+            class="font-display text-3xl md:text-4xl font-400 italic text-cp_palette_primary leading-[1.3] mb-10">
             WANDR didn't give us a holiday. They gave us a completely new perspective on the world — and on ourselves.
           </blockquote>
           <div class="flex items-center gap-4 pt-7 border-t border-cp_borders_main">
             <div class="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 bg-cp_background_paper">
-              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=200&auto=format&fit=crop" alt="Sara" class="w-full h-full object-cover" />
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=200&auto=format&fit=crop"
+                alt="Sara" class="w-full h-full object-cover" />
             </div>
             <div>
               <p class="font-display text-lg font-600 text-cp_palette_primary">Sara Al-Mansouri</p>
@@ -330,17 +563,27 @@
 
     <section class="py-28 bg-cp_palette_secondary text-center">
       <div class="max-w-3xl mx-auto px-8 reveal">
-        <span class="inline-block text-xs font-600 text-white/70 border border-white/30 rounded-full px-4 py-1.5 mb-8 tracking-wide uppercase">Begin Your Journey</span>
-        <h2 class="font-display text-5xl md:text-6xl font-700 text-cp_text_tertiary leading-tight mb-8">
+        <span
+          class="inline-block text-xs font-600 text-cp_text_tertiary_70 border border-cp_text_tertiary_30 rounded-full px-4 py-1.5 mb-8 tracking-wide uppercase">Begin
+          Your Journey</span>
+        <h2
+          class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-700 text-cp_text_tertiary leading-tight mb-8">
           Your next adventure<br />is <em class="italic font-400">one conversation away</em>.
         </h2>
-        <p class="text-white/75 leading-relaxed mb-12 text-lg">Tell us where you've always dreamed of going. We'll handle everything else.</p>
+        <p class="text-cp_text_tertiary_75 leading-relaxed mb-12 text-lg">Tell us where you've always dreamed of going.
+          We'll handle everything else.</p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="contact.html" class="group inline-flex items-center justify-center gap-3 bg-cp_background_paper text-cp_palette_secondary font-600 px-10 py-4 rounded-full hover:bg-cp_background_default transition-colors duration-300">
-            View Packages
-            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          <a href="contact.html"
+            class="group inline-flex items-center justify-center gap-3 bg-cp_background_paper text-cp_palette_secondary font-600 px-10 py-4 rounded-full hover:bg-cp_background_default transition-colors duration-300"><span>View
+              Packages</span>
+            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none"
+              stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
           </a>
-          <a href="destinations.html" class="inline-flex items-center justify-center gap-3 border-2 border-white/50 text-cp_text_tertiary font-500 px-10 py-4 rounded-full hover:border-white hover:bg-white/10 transition-all duration-300">Browse Destinations</a>
+          <a href="destinations.html"
+            class="inline-flex items-center justify-center gap-3 border-2 border-cp_text_tertiary_50 text-cp_text_tertiary font-500 px-10 py-4 rounded-full hover:border-cp_text_tertiary hover:bg-cp_background_paper_10 transition-all duration-300"><span>Browse
+              Destinations</span></a>
         </div>
       </div>
     </section>
@@ -348,58 +591,81 @@
   </main>
 
   <footer class="bg-cp_palette_primary py-16">
-    <div class="max-w-7xl mx-auto px-8">
-      <div class="grid md:grid-cols-4 gap-10 mb-12">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 mb-12">
         <div class="md:col-span-2">
           <div class="flex items-center gap-2 mb-5">
-            <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+            <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
+            </svg>
             <span class="font-display text-xl font-700 text-cp_text_tertiary tracking-wide">WANDR</span>
           </div>
-          <p class="text-sm text-white/40 leading-relaxed max-w-xs mb-6">Curated journeys to the world's most extraordinary places. Travel designed around who you are.</p>
+          <p class="text-sm text-cp_text_tertiary_40 leading-relaxed max-w-xs mb-6">Curated journeys to the world's most
+            extraordinary places. Travel designed around who you are.</p>
           <div class="flex gap-3">
-            <a href="#" class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white/40 hover:border-cp_palette_secondary hover:text-cp_palette_secondary transition-all duration-300">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <a href="#"
+              class="w-9 h-9 rounded-full border border-cp_text_tertiary_20 flex items-center justify-center text-cp_text_tertiary_40 hover:text-cp_palette_secondary transition-all duration-300">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
             </a>
-            <a href="#" class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white/40 hover:border-cp_palette_secondary hover:text-cp_palette_secondary transition-all duration-300">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+            <a href="#"
+              class="w-9 h-9 rounded-full border border-cp_text_tertiary_20 flex items-center justify-center text-cp_text_tertiary_40 hover:text-cp_palette_secondary transition-all duration-300">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+              </svg>
             </a>
           </div>
         </div>
         <div>
           <h4 class="text-xs font-600 uppercase tracking-[0.2em] text-cp_palette_secondary mb-5">Explore</h4>
           <ul class="space-y-3 text-sm">
-            <li><a href="destinations.html" class="text-white/40 hover:text-cp_palette_secondary transition-colors duration-300">Destinations</a></li>
-            <li><a href="destinations.html" class="text-white/40 hover:text-cp_palette_secondary transition-colors duration-300">Beach Escapes</a></li>
-            <li><a href="destinations.html" class="text-white/40 hover:text-cp_palette_secondary transition-colors duration-300">Adventure Trips</a></li>
-            <li><a href="destinations.html" class="text-white/40 hover:text-cp_palette_secondary transition-colors duration-300">Cultural Journeys</a></li>
+            <li><a href="destinations.html"
+                class="text-cp_text_tertiary_40 hover:text-cp_palette_secondary transition-colors duration-300"><span>Destinations</span></a>
+            </li>
+            <li><a href="destinations.html"
+                class="text-cp_text_tertiary_40 hover:text-cp_palette_secondary transition-colors duration-300"><span>Beach
+                  Escapes</span></a></li>
+            <li><a href="destinations.html"
+                class="text-cp_text_tertiary_40 hover:text-cp_palette_secondary transition-colors duration-300"><span>Adventure
+                  Trips</span></a></li>
+            <li><a href="destinations.html"
+                class="text-cp_text_tertiary_40 hover:text-cp_palette_secondary transition-colors duration-300"><span>Cultural
+                  Journeys</span></a></li>
           </ul>
         </div>
         <div>
           <h4 class="text-xs font-600 uppercase tracking-[0.2em] text-cp_palette_secondary mb-5">Get in Touch</h4>
-          <p class="text-xs text-white/40 mb-1">hello@wandrtravel.sa</p>
-          <p class="text-xs text-white/40 mb-5">+966 11 000 0000</p>
-          <a href="contact.html" class="inline-block bg-cp_palette_secondary text-cp_text_tertiary text-sm font-600 px-6 py-2.5 rounded-full hover:bg-cp_palette_accent hover:text-cp_palette_primary transition-colors duration-300">Get in Touch</a>
+          <p class="text-xs text-cp_text_tertiary_40 mb-1">hello@wandrtravel.sa</p>
+          <p class="text-xs text-cp_text_tertiary_40 mb-5">+966 11 000 0000</p>
+          <a href="contact.html"
+            class="inline-block bg-cp_palette_secondary text-cp_text_tertiary text-sm font-600 px-6 py-2.5 rounded-full hover:bg-cp_palette_secondary hover:text-cp_palette_primary transition-colors duration-300"><span>Get
+              in Touch</span></a>
         </div>
       </div>
-      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-        <p class="text-xs text-white/25">© 2026 WANDR Travel Studio. All rights reserved.</p>
-        <div class="flex gap-6 text-xs text-white/25">
-          <a href="#" class="hover:text-white/50 transition-colors duration-300">Privacy</a>
-          <a href="#" class="hover:text-white/50 transition-colors duration-300">Terms</a>
+      <div
+        class="border-t border-cp_text_tertiary_10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-xs text-cp_text_tertiary_25">© 2026 WANDR Travel Studio. All rights reserved.</p>
+        <div class="flex gap-6 text-xs text-cp_text_tertiary_25">
+          <a href="#" class="hover:text-cp_text_tertiary_50 transition-colors duration-300"><span>Privacy</span></a>
+          <a href="#" class="hover:text-cp_text_tertiary_50 transition-colors duration-300"><span>Terms</span></a>
         </div>
       </div>
     </div>
   </footer>
 
   <script>
-    (function(){
-      const s=document.createElement('style');
-      s.textContent=`
+    (function () {
+      const s = document.createElement('style');
+      s.textContent = `
         a,button{cursor:pointer;}
         body{background-color:var(--background-default);color:var(--text-secondary);font-family:"Plus Jakarta Sans",system-ui,sans-serif;overflow-x:hidden;}
         .hero-section{min-height:100vh;display:grid;position:relative;}
         .hero-bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-        .hero-overlay{position:absolute;inset:0;background:linear-gradient(to right, rgba(26,15,0,0.85) 0%, rgba(26,15,0,0.6) 60%, rgba(26,15,0,0.3) 100%);}
+        .hero-overlay{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg, var(--palette-primary) 30%, color-mix(in srgb, var(--palette-primary) 55%, transparent) 70%, transparent 100%);}
         .hero-content{position:relative;z-index:10;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:5rem;padding-top:8rem;}
         .dest-img{transition:transform 0.6s ease;}
         .dest-card:hover .dest-img{transform:scale(1.05);}
@@ -408,37 +674,38 @@
         @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
         .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.8s ease,transform 0.8s ease;}
         .reveal.visible{opacity:1;transform:translateY(0);}
-        #navbar.scrolled{background-color:var(--background-paper);box-shadow:0 2px 20px rgba(26,15,0,0.1);}
+        #navbar.scrolled{background-color:var(--background-paper);box-shadow:0 2px 20px color-mix(in srgb, var(--palette-primary) 10%, transparent);}
       `;
       document.head.appendChild(s);
     })();
 
-    const navbar=document.getElementById('navbar');
-    const navInner=document.getElementById('nav-inner');
-    const navLogo=document.getElementById('nav-logo');
-    const navLinks=document.querySelectorAll('.nav-link');
-    const bar1=document.getElementById('bar1'),bar2=document.getElementById('bar2'),bar3=document.getElementById('bar3');
+    const navbar = document.getElementById('navbar');
+    const navInner = document.getElementById('nav-inner');
+    const navLogo = document.getElementById('nav-logo');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const bar1 = document.getElementById('bar1'), bar2 = document.getElementById('bar2'), bar3 = document.getElementById('bar3');
 
-    window.addEventListener('scroll',()=>{
-      const s=window.scrollY>60;
-      navbar.classList.toggle('scrolled',s);
-      if(navInner){navInner.classList.toggle('py-3',s);navInner.classList.toggle('py-5',!s);}
-      navLinks.forEach(el=>{
-        el.classList.toggle('text-cp_palette_primary',s);
-        el.classList.toggle('text-cp_text_tertiary',!s);
+    window.addEventListener('scroll', () => {
+      const s = window.scrollY > 60;
+      navbar.classList.toggle('scrolled', s);
+      if (navInner) { navInner.classList.toggle('py-3', s); navInner.classList.toggle('py-5', !s); }
+      navLinks.forEach(el => {
+        el.classList.toggle('text-cp_palette_primary', s);
+        el.classList.toggle('text-cp_text_tertiary', !s);
       });
-      const logoSpan=navLogo ? navLogo.querySelector('span') : null;
-      if(logoSpan){logoSpan.classList.toggle('text-cp_palette_primary',s);logoSpan.classList.toggle('text-cp_text_tertiary',!s);}
-      const logoSvg=navLogo ? navLogo.querySelector('svg') : null;
-      if(logoSvg){logoSvg.classList.toggle('text-cp_palette_primary',s);logoSvg.classList.toggle('text-cp_palette_secondary',!s);}
-      [bar1,bar2,bar3].forEach(b=>{if(b){b.classList.toggle('bg-cp_palette_primary',s);b.classList.toggle('bg-white',!s);}});
+      const logoSpan = navLogo ? navLogo.querySelector('span') : null;
+      if (logoSpan) { logoSpan.classList.toggle('text-cp_palette_primary', s); logoSpan.classList.toggle('text-cp_text_tertiary', !s); }
+      const logoSvg = navLogo ? navLogo.querySelector('svg') : null;
+      if (logoSvg) { logoSvg.classList.toggle('text-cp_palette_primary', s); logoSvg.classList.toggle('text-cp_palette_secondary', !s); }
+      [bar1, bar2, bar3].forEach(b => { if (b) { b.classList.toggle('bg-cp_palette_primary', s); b.classList.toggle('bg-cp_background_paper', !s); } });
     });
 
-    const menuBtn=document.getElementById('menu-btn'),mobileMenu=document.getElementById('mobile-menu');let open=false;
-    if(menuBtn){menuBtn.addEventListener('click',()=>{open=!open;mobileMenu.classList.toggle('hidden');mobileMenu.classList.toggle('flex');bar1.classList.toggle('translate-y-2');bar1.classList.toggle('rotate-45');bar2.classList.toggle('opacity-0');bar3.classList.toggle('-translate-y-2');bar3.classList.toggle('-rotate-45');});if(mobileMenu)mobileMenu.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{open=false;mobileMenu.classList.add('hidden');mobileMenu.classList.remove('flex');}));}
+    const menuBtn = document.getElementById('menu-btn'), mobileMenu = document.getElementById('mobile-menu'); let open = false;
+    if (menuBtn) { menuBtn.addEventListener('click', () => { open = !open; mobileMenu.classList.toggle('hidden'); mobileMenu.classList.toggle('flex'); bar1.classList.toggle('translate-y-2'); bar1.classList.toggle('rotate-45'); bar2.classList.toggle('opacity-0'); bar3.classList.toggle('-translate-y-2'); bar3.classList.toggle('-rotate-45'); }); if (mobileMenu) mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { open = false; mobileMenu.classList.add('hidden'); mobileMenu.classList.remove('flex'); })); }
 
-    const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}}),{threshold:0.08});
-    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+    const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('visible'); obs.unobserve(x.target); } }), { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
   </script>
 </body>
+
 </html>

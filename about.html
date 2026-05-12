@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,42 +8,217 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,500;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,500;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
   <style id="dynamic-color-styles">
     @layer base {
       :root {
-        --palette-primary:#1A0F00; --palette-secondary:#E8873A; --palette-accent:#F5C07A;
-        --palette-steel:#8A7560; --background-default:#FBF8F3; --background-paper:#FFFFFF;
-        --text-secondary:#8A7560; --text-tertiary:#FFFFFF; --borders-main:#EDE5D8;
+        --palette-primary: #1A0F00;
+        --palette-secondary: #E8873A;
+        --text-primary: #1A0F00;
+        --text-secondary: #8A7560;
+        --text-tertiary: #FFFFFF;
+        --background-default: #FBF8F3;
+        --background-paper: #FFFFFF;
+        --borders-main: #EDE5D8;
       }
-      :dir(ltr){font-family:"Plus Jakarta Sans",system-ui,sans-serif;}
+
+      :dir(ltr) {
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      }
     }
-    .bg-cp_palette_primary{background-color:var(--palette-primary)!important;} .bg-cp_palette_secondary{background-color:var(--palette-secondary)!important;} .bg-cp_palette_accent{background-color:var(--palette-accent)!important;} .bg-cp_palette_steel{background-color:var(--palette-steel)!important;} .bg-cp_background_default{background-color:var(--background-default)!important;} .bg-cp_background_paper{background-color:var(--background-paper)!important;}
-    .text-cp_palette_primary{color:var(--palette-primary)!important;} .text-cp_palette_secondary{color:var(--palette-secondary)!important;} .text-cp_palette_accent{color:var(--palette-accent)!important;} .text-cp_palette_steel{color:var(--palette-steel)!important;} .text-cp_text_secondary{color:var(--text-secondary)!important;} .text-cp_text_tertiary{color:var(--text-tertiary)!important;}
-    .border-cp_borders_main{border-color:var(--borders-main)!important;} .border-cp_palette_primary{border-color:var(--palette-primary)!important;} .border-cp_palette_secondary{border-color:var(--palette-secondary)!important;} .border-cp_palette_accent{border-color:var(--palette-accent)!important;}
-    .hover\:bg-cp_palette_primary:hover{background-color:var(--palette-primary)!important;} .hover\:bg-cp_palette_secondary:hover{background-color:var(--palette-secondary)!important;} .hover\:bg-cp_background_default:hover{background-color:var(--background-default)!important;} .hover\:bg-cp_background_paper:hover{background-color:var(--background-paper)!important;}
-    .hover\:text-cp_palette_primary:hover{color:var(--palette-primary)!important;} .hover\:text-cp_palette_secondary:hover{color:var(--palette-secondary)!important;} .hover\:text-cp_text_tertiary:hover{color:var(--text-tertiary)!important;}
-    .hover\:border-cp_palette_primary:hover{border-color:var(--palette-primary)!important;} .hover\:border-cp_palette_secondary:hover{border-color:var(--palette-secondary)!important;}
-    .font-display{font-family:'Playfair Display',Georgia,serif;}
+
+    .bg-cp_palette_primary {
+      background-color: var(--palette-primary) !important;
+    }
+
+    .bg-cp_palette_secondary {
+      background-color: var(--palette-secondary) !important;
+    }
+
+    .bg-cp_background_default {
+      background-color: var(--background-default) !important;
+    }
+
+    .bg-cp_background_paper {
+      background-color: var(--background-paper) !important;
+    }
+
+    .bg-cp_palette_primary\/10 {
+      background-color: color-mix(in srgb, var(--palette-primary) 10%, transparent) !important;
+    }
+
+    .bg-cp_palette_primary\/8 {
+      background-color: color-mix(in srgb, var(--palette-primary) 8%, transparent) !important;
+    }
+
+    .bg-cp_palette_secondary\/10 {
+      background-color: color-mix(in srgb, var(--palette-secondary) 10%, transparent) !important;
+    }
+
+    .bg-cp_palette_secondary\/15 {
+      background-color: color-mix(in srgb, var(--palette-secondary) 15%, transparent) !important;
+    }
+
+    .bg-cp_palette_secondary\/20 {
+      background-color: color-mix(in srgb, var(--palette-secondary) 20%, transparent) !important;
+    }
+
+    .bg-cp_background_paper_10 {
+      background-color: rgba(255, 255, 255, 0.10) !important;
+    }
+
+    .bg-cp_background_paper_20 {
+      background-color: rgba(255, 255, 255, 0.20) !important;
+    }
+
+    .text-cp_palette_primary {
+      color: var(--palette-primary) !important;
+    }
+
+    .text-cp_palette_secondary {
+      color: var(--palette-secondary) !important;
+    }
+
+    .text-cp_text_primary {
+      color: var(--text-primary) !important;
+    }
+
+    .text-cp_text_secondary {
+      color: var(--text-secondary) !important;
+    }
+
+    .text-cp_text_tertiary {
+      color: var(--text-tertiary) !important;
+    }
+
+    .text-cp_text_tertiary_80 {
+      color: rgba(255, 255, 255, 0.80) !important;
+    }
+
+    .text-cp_text_tertiary_75 {
+      color: rgba(255, 255, 255, 0.75) !important;
+    }
+
+    .text-cp_text_tertiary_70 {
+      color: rgba(255, 255, 255, 0.70) !important;
+    }
+
+    .text-cp_text_tertiary_60 {
+      color: rgba(255, 255, 255, 0.60) !important;
+    }
+
+    .text-cp_text_tertiary_50 {
+      color: rgba(255, 255, 255, 0.50) !important;
+    }
+
+    .text-cp_text_tertiary_40 {
+      color: rgba(255, 255, 255, 0.40) !important;
+    }
+
+    .text-cp_text_tertiary_30 {
+      color: rgba(255, 255, 255, 0.30) !important;
+    }
+
+    .text-cp_text_tertiary_25 {
+      color: rgba(255, 255, 255, 0.25) !important;
+    }
+
+    .border-cp_borders_main {
+      border-color: var(--borders-main) !important;
+    }
+
+    .border-cp_text_tertiary_50 {
+      border-color: rgba(255, 255, 255, 0.50) !important;
+    }
+
+    .border-cp_text_tertiary_30 {
+      border-color: rgba(255, 255, 255, 0.30) !important;
+    }
+
+    .border-cp_text_tertiary_20 {
+      border-color: rgba(255, 255, 255, 0.20) !important;
+    }
+
+    .border-cp_text_tertiary_10 {
+      border-color: rgba(255, 255, 255, 0.10) !important;
+    }
+
+    .hover\:bg-cp_palette_primary:hover {
+      background-color: var(--palette-primary) !important;
+    }
+
+    .hover\:bg-cp_palette_secondary:hover {
+      background-color: var(--palette-secondary) !important;
+    }
+
+    .hover\:bg-cp_background_default:hover {
+      background-color: var(--background-default) !important;
+    }
+
+    .hover\:bg-cp_background_paper:hover {
+      background-color: var(--background-paper) !important;
+    }
+
+    .hover\:bg-cp_background_paper_10:hover {
+      background-color: rgba(255, 255, 255, 0.10) !important;
+    }
+
+    .hover\:text-cp_palette_primary:hover {
+      color: var(--palette-primary) !important;
+    }
+
+    .hover\:text-cp_palette_secondary:hover {
+      color: var(--palette-secondary) !important;
+    }
+
+    .hover\:text-cp_text_primary:hover {
+      color: var(--text-primary) !important;
+    }
+
+    .hover\:text-cp_text_tertiary:hover {
+      color: var(--text-tertiary) !important;
+    }
+
+    .hover\:text-cp_text_tertiary_50:hover {
+      color: rgba(255, 255, 255, 0.50) !important;
+    }
+
+    .hover\:border-cp_text_tertiary:hover {
+      border-color: rgba(255, 255, 255, 1.0) !important;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
   </style>
 </head>
+
 <body>
 
   <header class="fixed w-full z-50 bg-cp_background_paper border-b border-cp_borders_main">
     <div class="max-w-7xl mx-auto px-8 py-4 grid grid-cols-3 items-center">
       <nav class="hidden md:flex items-center gap-8 text-sm font-500">
-        <a href="index.html"        class="text-cp_text_secondary hover:text-cp_palette_secondary transition-colors duration-300">Home</a>
-        <a href="destinations.html" class="text-cp_text_secondary hover:text-cp_palette_secondary transition-colors duration-300">Destinations</a>
+        <a href="index.html"
+          class="text-cp_text_secondary hover:text-cp_palette_secondary transition-colors duration-300"><span>Home</span></a>
+        <a href="destinations.html"
+          class="text-cp_text_secondary hover:text-cp_palette_secondary transition-colors duration-300"><span>Destinations</span></a>
       </nav>
       <div class="flex justify-center">
         <a href="index.html" class="flex items-center gap-2">
-          <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+          <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+              d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
+          </svg>
           <span class="font-display text-xl font-700 text-cp_palette_primary tracking-wide">WANDR</span>
         </a>
       </div>
       <div class="hidden md:flex items-center justify-end gap-8 text-sm font-500">
-        <a href="about.html"   class="text-cp_palette_primary font-600">About</a>
-        <a href="contact.html" class="bg-cp_palette_secondary text-cp_text_tertiary px-6 py-2.5 rounded-full hover:bg-cp_palette_primary transition-colors duration-300 font-600">Get in Touch</a>
+        <a href="about.html" class="text-cp_palette_primary font-600"><span>About</span></a>
+        <a href="contact.html"
+          class="bg-cp_palette_secondary text-cp_text_tertiary px-6 py-2.5 rounded-full hover:bg-cp_palette_primary transition-colors duration-300 font-600"><span>Get
+            in Touch</span></a>
       </div>
       <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 focus:outline-none justify-self-end">
         <span id="bar1" class="block w-6 h-0.5 bg-cp_palette_primary rounded transition-all duration-300"></span>
@@ -50,28 +226,37 @@
         <span id="bar3" class="block w-6 h-0.5 bg-cp_palette_primary rounded transition-all duration-300"></span>
       </button>
     </div>
-    <div id="mobile-menu" class="md:hidden hidden flex-col items-center gap-7 py-10 text-sm font-500 bg-cp_background_paper border-t border-cp_borders_main">
-      <a href="index.html"        class="text-cp_text_secondary">Home</a>
-      <a href="destinations.html" class="text-cp_text_secondary">Destinations</a>
-      <a href="about.html"        class="text-cp_palette_primary font-600">About</a>
-      <a href="contact.html"      class="bg-cp_palette_secondary text-cp_text_tertiary px-8 py-3 rounded-full font-600">Get in Touch</a>
+    <div id="mobile-menu"
+      class="md:hidden hidden flex-col items-center gap-7 py-10 text-sm font-500 bg-cp_background_paper border-t border-cp_borders_main">
+      <a href="index.html" class="text-cp_text_secondary"><span>Home</span></a>
+      <a href="destinations.html" class="text-cp_text_secondary"><span>Destinations</span></a>
+      <a href="about.html" class="text-cp_palette_primary font-600"><span>About</span></a>
+      <a href="contact.html"
+        class="bg-cp_palette_secondary text-cp_text_tertiary px-8 py-3 rounded-full font-600"><span>Get in
+          Touch</span></a>
     </div>
   </header>
 
   <section class="page-hero bg-cp_palette_primary">
-    <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?q=80&w=1800&auto=format&fit=crop" alt="About WANDR" class="hero-page-img" />
-    <div class="hero-page-overlay"></div>
-    <div class="hero-page-content max-w-7xl mx-auto px-8">
-      <nav class="flex items-center gap-3 text-xs text-white/40 uppercase tracking-widest mb-8 font-500">
-        <a href="index.html" class="hover:text-cp_palette_accent transition-colors duration-300">Home</a>
+    <img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?q=80&w=1800&auto=format&fit=crop"
+      alt="About WANDR" class="hero-page-img" />
+    <div class="hero-page-overlay" aria-hidden="true"></div>
+    <div class="hero-page-content max-w-7xl mx-auto px-5 sm:px-8">
+      <nav class="flex items-center gap-3 text-xs text-cp_text_tertiary_40 uppercase tracking-widest mb-8 font-500">
+        <a href="index.html"
+          class="hover:text-cp_palette_secondary transition-colors duration-300"><span>Home</span></a>
         <span>/</span>
         <span class="text-cp_palette_secondary">About</span>
       </nav>
-      <span class="inline-block text-xs font-600 text-cp_palette_secondary bg-cp_palette_secondary/20 rounded-full px-4 py-1.5 mb-5 tracking-wide uppercase">Our Story</span>
-      <h1 class="font-display text-6xl md:text-7xl font-700 text-cp_text_tertiary leading-tight mb-5">
+      <span
+        class="inline-block text-xs font-600 text-cp_palette_secondary bg-cp_palette_secondary/20 rounded-full px-4 py-1.5 mb-5 tracking-wide uppercase">Our
+        Story</span>
+      <h1
+        class="font-display text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-700 text-cp_text_tertiary leading-tight mb-5">
         Born from a love<br /><em class="italic font-400 text-cp_palette_secondary">of wandering</em>.
       </h1>
-      <p class="text-white/60 text-lg leading-relaxed max-w-xl">Twelve years ago, two travelers decided the world deserved better travel companies. So they built one.</p>
+      <p class="text-cp_text_tertiary_60 text-lg leading-relaxed max-w-xl">Twelve years ago, two travelers decided the
+        world deserved better travel companies. So they built one.</p>
     </div>
   </section>
 
@@ -80,24 +265,47 @@
     <section class="py-28 bg-cp_background_default">
       <div class="max-w-7xl mx-auto px-8 grid md:grid-cols-2 gap-20 items-center">
         <div class="reveal">
-          <span class="inline-block text-xs font-600 text-cp_palette_secondary bg-cp_palette_secondary/10 rounded-full px-4 py-1.5 mb-6 tracking-wide uppercase">Founded 2014</span>
-          <h2 class="font-display text-5xl md:text-6xl font-700 text-cp_palette_primary leading-tight mb-8">Why we started <em class="italic font-400">WANDR</em>.</h2>
-          <p class="text-cp_text_secondary leading-relaxed mb-5">WANDR began with a simple frustration: why did every travel package feel like it was designed for everyone — and therefore for no one? Cookie-cutter itineraries, rushed group tours, and destinations chosen by algorithm instead of genuine expertise.</p>
-          <p class="text-cp_text_secondary leading-relaxed mb-5">Founders Nadia Al-Sayed and James Hartley had both spent decades traveling professionally — Nadia as a journalist for Condé Nast Traveler, James as an expedition guide across six continents. Together, they built the agency they always wished had existed.</p>
-          <p class="text-cp_text_secondary leading-relaxed mb-10">Today WANDR is a team of 28 travel designers, local specialists, and logistics experts who share one obsession: making every journey unforgettable in a way that feels completely personal.</p>
+          <span
+            class="inline-block text-xs font-600 text-cp_palette_secondary bg-cp_palette_secondary/10 rounded-full px-4 py-1.5 mb-6 tracking-wide uppercase">Founded
+            2014</span>
+          <h2
+            class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-700 text-cp_palette_primary leading-tight mb-8">
+            Why we started <em class="italic font-400">WANDR</em>.</h2>
+          <p class="text-cp_text_secondary leading-relaxed mb-5">WANDR began with a simple frustration: why did every
+            travel package feel like it was designed for everyone — and therefore for no one? Cookie-cutter itineraries,
+            rushed group tours, and destinations chosen by algorithm instead of genuine expertise.</p>
+          <p class="text-cp_text_secondary leading-relaxed mb-5">Founders Nadia Al-Sayed and James Hartley had both
+            spent decades traveling professionally — Nadia as a journalist for Condé Nast Traveler, James as an
+            expedition guide across six continents. Together, they built the agency they always wished had existed.</p>
+          <p class="text-cp_text_secondary leading-relaxed mb-10">Today WANDR is a team of 28 travel designers, local
+            specialists, and logistics experts who share one obsession: making every journey unforgettable in a way that
+            feels completely personal.</p>
           <div class="grid grid-cols-3 gap-6 border-t border-cp_borders_main pt-8">
-            <div><p class="font-display text-4xl font-700 text-cp_palette_primary">2014</p><p class="text-xs text-cp_text_secondary uppercase tracking-wide mt-1 font-500">Founded</p></div>
-            <div><p class="font-display text-4xl font-700 text-cp_palette_primary">28</p><p class="text-xs text-cp_text_secondary uppercase tracking-wide mt-1 font-500">Team Members</p></div>
-            <div><p class="font-display text-4xl font-700 text-cp_palette_primary">85<span class="text-cp_palette_secondary text-2xl">+</span></p><p class="text-xs text-cp_text_secondary uppercase tracking-wide mt-1 font-500">Destinations</p></div>
+            <div>
+              <p class="font-display text-4xl font-700 text-cp_palette_primary">2014</p>
+              <p class="text-xs text-cp_text_secondary uppercase tracking-wide mt-1 font-500">Founded</p>
+            </div>
+            <div>
+              <p class="font-display text-4xl font-700 text-cp_palette_primary">28</p>
+              <p class="text-xs text-cp_text_secondary uppercase tracking-wide mt-1 font-500">Team Members</p>
+            </div>
+            <div>
+              <p class="font-display text-4xl font-700 text-cp_palette_primary">85<span
+                  class="text-cp_palette_secondary text-2xl">+</span></p>
+              <p class="text-xs text-cp_text_secondary uppercase tracking-wide mt-1 font-500">Destinations</p>
+            </div>
           </div>
         </div>
         <div class="reveal">
-          <div class="grid grid-cols-2 gap-4">
+          <div class="grid grid-cols-2 gap-3 sm:gap-4">
             <div class="rounded-2xl overflow-hidden aspect-[3/4]">
-              <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=500&auto=format&fit=crop" alt="Travel moment" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+              <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=500&auto=format&fit=crop"
+                alt="Travel moment"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
             </div>
             <div class="rounded-2xl overflow-hidden aspect-[3/4] mt-10">
-              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=500&auto=format&fit=crop" alt="Journey" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=500&auto=format&fit=crop"
+                alt="Journey" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
             </div>
           </div>
         </div>
@@ -105,141 +313,208 @@
     </section>
 
     <section class="py-28 bg-cp_background_paper">
-      <div class="max-w-7xl mx-auto px-8">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <div class="text-center mb-16 reveal">
-          <span class="inline-block text-xs font-600 text-cp_palette_secondary bg-cp_palette_secondary/10 rounded-full px-4 py-1.5 mb-5 tracking-wide uppercase">What We Believe</span>
-          <h2 class="font-display text-5xl md:text-6xl font-700 text-cp_palette_primary mb-5">Our Values</h2>
-          <p class="text-cp_text_secondary max-w-xl mx-auto leading-relaxed">Four principles that shape every trip we design and every decision we make.</p>
+          <span
+            class="inline-block text-xs font-600 text-cp_palette_secondary bg-cp_palette_secondary/10 rounded-full px-4 py-1.5 mb-5 tracking-wide uppercase">What
+            We Believe</span>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-700 text-cp_palette_primary mb-5">
+            Our Values</h2>
+          <p class="text-cp_text_secondary max-w-xl mx-auto leading-relaxed">Four principles that shape every trip we
+            design and every decision we make.</p>
         </div>
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="bg-cp_background_default rounded-2xl p-8 border-t-4 border-cp_palette_secondary reveal hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div
+            class="bg-cp_background_default rounded-2xl p-8 border-t-4 border-cp_borders_main reveal hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
             <div class="w-12 h-12 bg-cp_palette_secondary/15 rounded-xl flex items-center justify-center mb-5">
-              <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
             </div>
             <h3 class="font-display text-2xl font-700 text-cp_palette_primary mb-3">People Over Products</h3>
-            <p class="text-cp_text_secondary leading-relaxed text-sm">We don't sell packages. We design journeys. Every trip starts with a conversation about you — not a brochure about us.</p>
+            <p class="text-cp_text_secondary leading-relaxed text-sm">We don't sell packages. We design journeys. Every
+              trip starts with a conversation about you — not a brochure about us.</p>
           </div>
-          <div class="bg-cp_background_default rounded-2xl p-8 border-t-4 border-cp_palette_accent reveal hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-            <div class="w-12 h-12 bg-cp_palette_accent/30 rounded-xl flex items-center justify-center mb-5">
-              <svg class="w-6 h-6 text-cp_palette_primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+          <div
+            class="bg-cp_background_default rounded-2xl p-8 border-t-4 border-cp_borders_main reveal hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 bg-cp_palette_secondary/20 rounded-xl flex items-center justify-center mb-5">
+              <svg class="w-6 h-6 text-cp_palette_primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
+              </svg>
             </div>
             <h3 class="font-display text-2xl font-700 text-cp_palette_primary mb-3">Genuine Local Connection</h3>
-            <p class="text-cp_text_secondary leading-relaxed text-sm">Every destination we offer is backed by a real local partner — someone we've personally vetted, visited, and trust completely.</p>
+            <p class="text-cp_text_secondary leading-relaxed text-sm">Every destination we offer is backed by a real
+              local partner — someone we've personally vetted, visited, and trust completely.</p>
           </div>
-          <div class="bg-cp_background_default rounded-2xl p-8 border-t-4 border-cp_palette_secondary reveal hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+          <div
+            class="bg-cp_background_default rounded-2xl p-8 border-t-4 border-cp_borders_main reveal hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
             <div class="w-12 h-12 bg-cp_palette_secondary/15 rounded-xl flex items-center justify-center mb-5">
-              <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
             </div>
             <h3 class="font-display text-2xl font-700 text-cp_palette_primary mb-3">Responsible Travel</h3>
-            <p class="text-cp_text_secondary leading-relaxed text-sm">We offset carbon for every trip, choose eco-certified accommodation where possible, and avoid destinations already overwhelmed by tourism.</p>
+            <p class="text-cp_text_secondary leading-relaxed text-sm">We offset carbon for every trip, choose
+              eco-certified accommodation where possible, and avoid destinations already overwhelmed by tourism.</p>
           </div>
-          <div class="bg-cp_background_default rounded-2xl p-8 border-t-4 border-cp_palette_accent reveal hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-            <div class="w-12 h-12 bg-cp_palette_accent/30 rounded-xl flex items-center justify-center mb-5">
-              <svg class="w-6 h-6 text-cp_palette_primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <div
+            class="bg-cp_background_default rounded-2xl p-8 border-t-4 border-cp_borders_main reveal hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+            <div class="w-12 h-12 bg-cp_palette_secondary/20 rounded-xl flex items-center justify-center mb-5">
+              <svg class="w-6 h-6 text-cp_palette_primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                  d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
             </div>
             <h3 class="font-display text-2xl font-700 text-cp_palette_primary mb-3">Relentless Quality</h3>
-            <p class="text-cp_text_secondary leading-relaxed text-sm">We visit every hotel, restaurant, and experience we recommend ourselves. If it isn't exceptional, it isn't in a WANDR itinerary.</p>
+            <p class="text-cp_text_secondary leading-relaxed text-sm">We visit every hotel, restaurant, and experience
+              we recommend ourselves. If it isn't exceptional, it isn't in a WANDR itinerary.</p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="py-28 bg-cp_background_default">
-      <div class="max-w-7xl mx-auto px-8">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <div class="text-center mb-16 reveal">
-          <span class="inline-block text-xs font-600 text-cp_palette_secondary bg-cp_palette_secondary/10 rounded-full px-4 py-1.5 mb-5 tracking-wide uppercase">The Team</span>
-          <h2 class="font-display text-5xl md:text-6xl font-700 text-cp_palette_primary mb-5">The People Behind <em class="italic font-400">WANDR</em></h2>
-          <p class="text-cp_text_secondary max-w-xl mx-auto leading-relaxed">Travelers, writers, guides, and dreamers — united by a deep love of the world and the people in it.</p>
+          <span
+            class="inline-block text-xs font-600 text-cp_palette_secondary bg-cp_palette_secondary/10 rounded-full px-4 py-1.5 mb-5 tracking-wide uppercase">The
+            Team</span>
+          <h2 class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-700 text-cp_palette_primary mb-5">
+            The People Behind <em class="italic font-400">WANDR</em></h2>
+          <p class="text-cp_text_secondary max-w-xl mx-auto leading-relaxed">Travelers, writers, guides, and dreamers —
+            united by a deep love of the world and the people in it.</p>
         </div>
-        <div class="grid md:grid-cols-4 gap-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+
           <div class="team-card group reveal">
-            <div class="rounded-2xl overflow-hidden aspect-[3/4] mb-5 bg-cp_background_paper">
-              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=500&auto=format&fit=crop" alt="Nadia Al-Sayed" class="w-full h-full object-cover team-img" />
-              <div class="team-overlay rounded-2xl">
-                <div class="p-6">
-                  <p class="text-xs font-600 text-cp_palette_accent uppercase tracking-wide mb-3">About Nadia</p>
-                  <p class="text-sm text-white/80 leading-relaxed mb-3">Former Condé Nast Traveler journalist. Has visited 89 countries. Obsessed with Japan, obsessed with food, and obsessed with getting every detail exactly right.</p>
-                  <a href="contact.html" class="text-xs font-600 text-cp_palette_accent hover:text-white transition-colors duration-300 uppercase tracking-wide">Get in Touch →</a>
-                </div>
-              </div>
+            <div class="rounded-t-2xl overflow-hidden aspect-[3/4] bg-cp_background_paper">
+              <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=500&auto=format&fit=crop"
+                alt="Nadia Al-Sayed" class="w-full h-full object-cover team-img" />
             </div>
-            <h3 class="font-display text-xl font-600 text-cp_palette_primary group-hover:text-cp_palette_secondary transition-colors duration-300">Nadia Al-Sayed</h3>
-            <p class="text-sm text-cp_palette_secondary font-600 mt-0.5">Co-Founder &amp; CEO</p>
-            <p class="text-xs text-cp_text_secondary mt-1">89 countries · Based in Riyadh</p>
+            <div class="bg-cp_background_paper border border-cp_borders_main border-t-0 rounded-b-2xl p-5">
+              <p class="text-xs font-600 text-cp_palette_secondary uppercase tracking-wide mb-2">Co-Founder &amp; CEO
+              </p>
+              <h3
+                class="font-display text-lg font-600 text-cp_palette_primary group-hover:text-cp_palette_secondary transition-colors duration-300 mb-1">
+                Nadia Al-Sayed</h3>
+              <p class="text-xs text-cp_text_secondary mb-3">89 countries · Based in Riyadh</p>
+              <p class="text-xs text-cp_text_secondary leading-relaxed mb-4">Former Condé Nast Traveler journalist.
+                Visited 89 countries. Obsessed with Japan, food, and getting every detail exactly right.</p>
+              <a href="contact.html"
+                class="text-xs font-600 text-cp_palette_secondary hover:text-cp_palette_primary transition-colors duration-300 uppercase tracking-wide"><span>Get
+                  in Touch →</span></a>
+            </div>
           </div>
+
           <div class="team-card group reveal">
-            <div class="rounded-2xl overflow-hidden aspect-[3/4] mb-5 bg-cp_background_paper">
-              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=500&auto=format&fit=crop" alt="James Hartley" class="w-full h-full object-cover team-img" />
-              <div class="team-overlay rounded-2xl">
-                <div class="p-6">
-                  <p class="text-xs font-600 text-cp_palette_accent uppercase tracking-wide mb-3">About James</p>
-                  <p class="text-sm text-white/80 leading-relaxed mb-3">Former expedition guide — 6 continents, too many mountain passes to count. Believes the best travel moments are the unplanned ones.</p>
-                  <a href="contact.html" class="text-xs font-600 text-cp_palette_accent hover:text-white transition-colors duration-300 uppercase tracking-wide">Get in Touch →</a>
-                </div>
-              </div>
+            <div class="rounded-t-2xl overflow-hidden aspect-[3/4] bg-cp_background_paper">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=500&auto=format&fit=crop"
+                alt="James Hartley" class="w-full h-full object-cover team-img" />
             </div>
-            <h3 class="font-display text-xl font-600 text-cp_palette_primary group-hover:text-cp_palette_secondary transition-colors duration-300">James Hartley</h3>
-            <p class="text-sm text-cp_palette_secondary font-600 mt-0.5">Co-Founder &amp; Head of Expeditions</p>
-            <p class="text-xs text-cp_text_secondary mt-1">6 continents · Based in Riyadh</p>
+            <div class="bg-cp_background_paper border border-cp_borders_main border-t-0 rounded-b-2xl p-5">
+              <p class="text-xs font-600 text-cp_palette_secondary uppercase tracking-wide mb-2">Co-Founder &amp; Head
+                of Expeditions</p>
+              <h3
+                class="font-display text-lg font-600 text-cp_palette_primary group-hover:text-cp_palette_secondary transition-colors duration-300 mb-1">
+                James Hartley</h3>
+              <p class="text-xs text-cp_text_secondary mb-3">6 continents · Based in Riyadh</p>
+              <p class="text-xs text-cp_text_secondary leading-relaxed mb-4">Former expedition guide across 6
+                continents. Believes the best travel moments are always the unplanned ones.</p>
+              <a href="contact.html"
+                class="text-xs font-600 text-cp_palette_secondary hover:text-cp_palette_primary transition-colors duration-300 uppercase tracking-wide"><span>Get
+                  in Touch →</span></a>
+            </div>
           </div>
+
           <div class="team-card group reveal">
-            <div class="rounded-2xl overflow-hidden aspect-[3/4] mb-5 bg-cp_background_paper">
-              <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?q=80&w=500&auto=format&fit=crop" alt="Yuki Tanaka" class="w-full h-full object-cover team-img" />
-              <div class="team-overlay rounded-2xl">
-                <div class="p-6">
-                  <p class="text-xs font-600 text-cp_palette_accent uppercase tracking-wide mb-3">About Yuki</p>
-                  <p class="text-sm text-white/80 leading-relaxed mb-3">Asia Pacific specialist. Born in Kyoto, lived in Bali, guides travelers through East and Southeast Asia with the kind of insider knowledge that can't be Googled.</p>
-                  <a href="contact.html" class="text-xs font-600 text-cp_palette_accent hover:text-white transition-colors duration-300 uppercase tracking-wide">Get in Touch →</a>
-                </div>
-              </div>
+            <div class="rounded-t-2xl overflow-hidden aspect-[3/4] bg-cp_background_paper">
+              <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?q=80&w=500&auto=format&fit=crop"
+                alt="Yuki Tanaka" class="w-full h-full object-cover team-img" />
             </div>
-            <h3 class="font-display text-xl font-600 text-cp_palette_primary group-hover:text-cp_palette_secondary transition-colors duration-300">Yuki Tanaka</h3>
-            <p class="text-sm text-cp_palette_secondary font-600 mt-0.5">Asia Pacific Director</p>
-            <p class="text-xs text-cp_text_secondary mt-1">Kyoto → Bali → Everywhere</p>
+            <div class="bg-cp_background_paper border border-cp_borders_main border-t-0 rounded-b-2xl p-5">
+              <p class="text-xs font-600 text-cp_palette_secondary uppercase tracking-wide mb-2">Asia Pacific Director
+              </p>
+              <h3
+                class="font-display text-lg font-600 text-cp_palette_primary group-hover:text-cp_palette_secondary transition-colors duration-300 mb-1">
+                Yuki Tanaka</h3>
+              <p class="text-xs text-cp_text_secondary mb-3">Kyoto → Bali → Everywhere</p>
+              <p class="text-xs text-cp_text_secondary leading-relaxed mb-4">Asia Pacific specialist. Born in Kyoto,
+                lived in Bali — insider knowledge that simply can't be Googled.</p>
+              <a href="contact.html"
+                class="text-xs font-600 text-cp_palette_secondary hover:text-cp_palette_primary transition-colors duration-300 uppercase tracking-wide"><span>Get
+                  in Touch →</span></a>
+            </div>
           </div>
+
           <div class="team-card group reveal">
-            <div class="rounded-2xl overflow-hidden aspect-[3/4] mb-5 bg-cp_background_paper">
-              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=500&auto=format&fit=crop" alt="Omar Khalil" class="w-full h-full object-cover team-img" />
-              <div class="team-overlay rounded-2xl">
-                <div class="p-6">
-                  <p class="text-xs font-600 text-cp_palette_accent uppercase tracking-wide mb-3">About Omar</p>
-                  <p class="text-sm text-white/80 leading-relaxed mb-3">Middle East & Africa specialist. Former archaeologist turned travel designer. Connects travelers to the ancient world in ways that bring history fully alive.</p>
-                  <a href="contact.html" class="text-xs font-600 text-cp_palette_accent hover:text-white transition-colors duration-300 uppercase tracking-wide">Get in Touch →</a>
-                </div>
-              </div>
+            <div class="rounded-t-2xl overflow-hidden aspect-[3/4] bg-cp_background_paper">
+              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=500&auto=format&fit=crop"
+                alt="Omar Khalil" class="w-full h-full object-cover team-img" />
             </div>
-            <h3 class="font-display text-xl font-600 text-cp_palette_primary group-hover:text-cp_palette_secondary transition-colors duration-300">Omar Khalil</h3>
-            <p class="text-sm text-cp_palette_secondary font-600 mt-0.5">MENA &amp; Africa Director</p>
-            <p class="text-xs text-cp_text_secondary mt-1">Archaeologist → Travel Designer</p>
+            <div class="bg-cp_background_paper border border-cp_borders_main border-t-0 rounded-b-2xl p-5">
+              <p class="text-xs font-600 text-cp_palette_secondary uppercase tracking-wide mb-2">MENA &amp; Africa
+                Director</p>
+              <h3
+                class="font-display text-lg font-600 text-cp_palette_primary group-hover:text-cp_palette_secondary transition-colors duration-300 mb-1">
+                Omar Khalil</h3>
+              <p class="text-xs text-cp_text_secondary mb-3">Archaeologist → Travel Designer</p>
+              <p class="text-xs text-cp_text_secondary leading-relaxed mb-4">Former archaeologist turned travel
+                designer. Connects travelers to the ancient world in ways that bring history fully alive.</p>
+              <a href="contact.html"
+                class="text-xs font-600 text-cp_palette_secondary hover:text-cp_palette_primary transition-colors duration-300 uppercase tracking-wide"><span>Get
+                  in Touch →</span></a>
+            </div>
           </div>
+
         </div>
       </div>
     </section>
 
     <section class="py-20 bg-cp_background_paper border-t border-b border-cp_borders_main">
-      <div class="max-w-7xl mx-auto px-8">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <div class="text-center mb-12 reveal">
-          <span class="inline-block text-xs font-600 text-cp_palette_secondary bg-cp_palette_secondary/10 rounded-full px-4 py-1.5 mb-5 tracking-wide uppercase">Trusted By</span>
+          <span
+            class="inline-block text-xs font-600 text-cp_palette_secondary bg-cp_palette_secondary/10 rounded-full px-4 py-1.5 mb-5 tracking-wide uppercase">Trusted
+            By</span>
           <h2 class="font-display text-4xl font-700 text-cp_palette_primary">Awards &amp; Recognition</h2>
         </div>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-5 reveal">
-          <div class="bg-cp_background_default rounded-2xl p-6 flex flex-col items-center justify-center gap-3 border border-cp_borders_main hover:border-cp_palette_secondary hover:shadow-md transition-all duration-300 text-center h-28">
-            <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 reveal">
+          <div
+            class="bg-cp_background_default rounded-2xl p-6 flex flex-col items-center justify-center gap-3 border border-cp_borders_main hover:shadow-md transition-all duration-300 text-center h-28">
+            <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
             <p class="text-xs font-600 text-cp_palette_primary">Condé Nast Traveler</p>
             <p class="text-[10px] text-cp_text_secondary uppercase tracking-wide">Top Tour Operator 2024</p>
           </div>
-          <div class="bg-cp_background_default rounded-2xl p-6 flex flex-col items-center justify-center gap-3 border border-cp_borders_main hover:border-cp_palette_secondary hover:shadow-md transition-all duration-300 text-center h-28">
-            <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+          <div
+            class="bg-cp_background_default rounded-2xl p-6 flex flex-col items-center justify-center gap-3 border border-cp_borders_main hover:shadow-md transition-all duration-300 text-center h-28">
+            <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+            </svg>
             <p class="text-xs font-600 text-cp_palette_primary">Travel + Leisure</p>
             <p class="text-[10px] text-cp_text_secondary uppercase tracking-wide">World's Best 2023</p>
           </div>
-          <div class="bg-cp_background_default rounded-2xl p-6 flex flex-col items-center justify-center gap-3 border border-cp_borders_main hover:border-cp_palette_secondary hover:shadow-md transition-all duration-300 text-center h-28">
-            <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+          <div
+            class="bg-cp_background_default rounded-2xl p-6 flex flex-col items-center justify-center gap-3 border border-cp_borders_main hover:shadow-md transition-all duration-300 text-center h-28">
+            <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
+            </svg>
             <p class="text-xs font-600 text-cp_palette_primary">Responsible Travel</p>
             <p class="text-[10px] text-cp_text_secondary uppercase tracking-wide">Certified B Corp</p>
           </div>
-          <div class="bg-cp_background_default rounded-2xl p-6 flex flex-col items-center justify-center gap-3 border border-cp_borders_main hover:border-cp_palette_secondary hover:shadow-md transition-all duration-300 text-center h-28">
-            <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+          <div
+            class="bg-cp_background_default rounded-2xl p-6 flex flex-col items-center justify-center gap-3 border border-cp_borders_main hover:shadow-md transition-all duration-300 text-center h-28">
+            <svg class="w-6 h-6 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+            </svg>
             <p class="text-xs font-600 text-cp_palette_primary">TripAdvisor</p>
             <p class="text-[10px] text-cp_text_secondary uppercase tracking-wide">Certificate of Excellence</p>
           </div>
@@ -249,16 +524,26 @@
 
     <section class="py-28 bg-cp_palette_secondary text-center">
       <div class="max-w-3xl mx-auto px-8 reveal">
-        <span class="inline-block text-xs font-600 text-white/70 border border-white/30 rounded-full px-4 py-1.5 mb-8 tracking-wide uppercase">Travel With Us</span>
-        <h2 class="font-display text-5xl md:text-6xl font-700 text-cp_text_tertiary leading-tight mb-8">
+        <span
+          class="inline-block text-xs font-600 text-cp_text_tertiary_70 border border-cp_text_tertiary_30 rounded-full px-4 py-1.5 mb-8 tracking-wide uppercase">Travel
+          With Us</span>
+        <h2
+          class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-700 text-cp_text_tertiary leading-tight mb-8">
           Ready to see the world<br /><em class="italic font-400">differently</em>?
         </h2>
-        <p class="text-white/75 leading-relaxed mb-12 text-lg">Let's design your perfect journey — together.</p>
+        <p class="text-cp_text_tertiary_75 leading-relaxed mb-12 text-lg">Let's design your perfect journey — together.
+        </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="contact.html" class="group inline-flex items-center justify-center gap-3 bg-cp_background_paper text-cp_palette_secondary font-600 px-10 py-4 rounded-full hover:bg-cp_background_default transition-colors duration-300">
-            View Packages <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          <a href="contact.html"
+            class="group inline-flex items-center justify-center gap-3 bg-cp_background_paper text-cp_palette_secondary font-600 px-10 py-4 rounded-full hover:bg-cp_background_default transition-colors duration-300">
+            <span>View Packages</span> <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300"
+              fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
           </a>
-          <a href="destinations.html" class="inline-flex items-center justify-center gap-3 border-2 border-white/50 text-cp_text_tertiary font-500 px-10 py-4 rounded-full hover:border-white hover:bg-white/10 transition-all duration-300">Browse Destinations</a>
+          <a href="destinations.html"
+            class="inline-flex items-center justify-center gap-3 border-2 border-cp_text_tertiary_50 text-cp_text_tertiary font-500 px-10 py-4 rounded-full hover:border-cp_text_tertiary hover:bg-cp_background_paper_10 transition-all duration-300"><span>Browse
+              Destinations</span></a>
         </div>
       </div>
     </section>
@@ -267,22 +552,30 @@
 
   <footer class="bg-cp_palette_primary py-10">
     <div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-      <div class="flex items-center gap-2"><svg class="w-5 h-5 text-cp_palette_secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg><span class="font-display text-lg font-700 text-cp_text_tertiary tracking-wide">WANDR</span></div>
+      <div class="flex items-center gap-2"><svg class="w-5 h-5 text-cp_palette_secondary" fill="none"
+          stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064" />
+        </svg><span class="font-display text-lg font-700 text-cp_text_tertiary tracking-wide">WANDR</span></div>
       <div class="flex items-center gap-8 text-xs font-500">
-        <a href="destinations.html" class="text-white/40 hover:text-cp_palette_secondary transition-colors duration-300">Destinations</a>
-        <a href="about.html"        class="text-white/40 hover:text-cp_palette_secondary transition-colors duration-300">About</a>
-        <a href="contact.html"      class="text-white/40 hover:text-cp_palette_secondary transition-colors duration-300">Contact</a>
+        <a href="destinations.html"
+          class="text-cp_text_tertiary_40 hover:text-cp_palette_secondary transition-colors duration-300"><span>Destinations</span></a>
+        <a href="about.html"
+          class="text-cp_text_tertiary_40 hover:text-cp_palette_secondary transition-colors duration-300"><span>About</span></a>
+        <a href="contact.html"
+          class="text-cp_text_tertiary_40 hover:text-cp_palette_secondary transition-colors duration-300"><span>Contact</span></a>
       </div>
-      <p class="text-xs text-white/25">© 2026 WANDR Travel Studio</p>
+      <p class="text-xs text-cp_text_tertiary_25">© 2026 WANDR Travel Studio</p>
     </div>
   </footer>
 
   <script>
-    (function(){const s=document.createElement('style');s.textContent=`a,button{cursor:pointer;}body{background-color:var(--background-default);color:var(--text-secondary);font-family:"Plus Jakarta Sans",system-ui,sans-serif;overflow-x:hidden;}.page-hero{min-height:60vh;display:grid;position:relative;}.hero-page-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}.hero-page-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(26,15,0,0.9) 0%,rgba(26,15,0,0.7) 50%,rgba(26,15,0,0.4) 100%);}.hero-page-content{position:relative;z-index:10;display:flex;flex-direction:column;justify-content:flex-end;padding:8rem 0 4rem;}.team-overlay{position:absolute;inset:0;background:rgba(26,15,0,0.88);display:flex;align-items:flex-end;opacity:0;transition:opacity 0.4s ease;border-radius:1rem;}.team-card:hover .team-overlay{opacity:1;}.team-img{transition:transform 0.6s ease;}.team-card:hover .team-img{transform:scale(1.04);}.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.8s ease,transform 0.8s ease;}.reveal.visible{opacity:1;transform:translateY(0);}`;document.head.appendChild(s);})();
-    const menuBtn=document.getElementById('menu-btn'),mobileMenu=document.getElementById('mobile-menu'),bar1=document.getElementById('bar1'),bar2=document.getElementById('bar2'),bar3=document.getElementById('bar3');let open=false;
-    if(menuBtn){menuBtn.addEventListener('click',()=>{open=!open;mobileMenu.classList.toggle('hidden');mobileMenu.classList.toggle('flex');bar1.classList.toggle('translate-y-2');bar1.classList.toggle('rotate-45');bar2.classList.toggle('opacity-0');bar3.classList.toggle('-translate-y-2');bar3.classList.toggle('-rotate-45');});if(mobileMenu)mobileMenu.querySelectorAll('a').forEach(l=>l.addEventListener('click',()=>{open=false;mobileMenu.classList.add('hidden');mobileMenu.classList.remove('flex');}));}
-    const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');obs.unobserve(x.target);}}),{threshold:0.07});
-    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+    (function () { const s = document.createElement('style'); s.textContent = `a,button{cursor:pointer;}body{background-color:var(--background-default);color:var(--text-secondary);font-family:"Plus Jakarta Sans",system-ui,sans-serif;overflow-x:hidden;}.page-hero{min-height:60vh;display:grid;position:relative;}.hero-page-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}.hero-page-overlay{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg, var(--palette-primary) 30%, color-mix(in srgb, var(--palette-primary) 60%, transparent) 70%, transparent 100%);}.hero-page-content{position:relative;z-index:10;display:flex;flex-direction:column;justify-content:flex-end;padding:8rem 0 4rem;}.team-img{transition:transform 0.6s ease;}.team-card:hover .team-img{transform:scale(1.04);}.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.8s ease,transform 0.8s ease;}.reveal.visible{opacity:1;transform:translateY(0);}`; document.head.appendChild(s); })();
+    const menuBtn = document.getElementById('menu-btn'), mobileMenu = document.getElementById('mobile-menu'), bar1 = document.getElementById('bar1'), bar2 = document.getElementById('bar2'), bar3 = document.getElementById('bar3'); let open = false;
+    if (menuBtn) { menuBtn.addEventListener('click', () => { open = !open; mobileMenu.classList.toggle('hidden'); mobileMenu.classList.toggle('flex'); bar1.classList.toggle('translate-y-2'); bar1.classList.toggle('rotate-45'); bar2.classList.toggle('opacity-0'); bar3.classList.toggle('-translate-y-2'); bar3.classList.toggle('-rotate-45'); }); if (mobileMenu) mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { open = false; mobileMenu.classList.add('hidden'); mobileMenu.classList.remove('flex'); })); }
+    const obs = new IntersectionObserver(e => e.forEach(x => { if (x.isIntersecting) { x.target.classList.add('visible'); obs.unobserve(x.target); } }), { threshold: 0.07 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
   </script>
 </body>
+
 </html>
